@@ -1,0 +1,209 @@
+{
+ "_note": "ערוצים ורשימות השמעה שהקטלוג עוקב אחריהם תמיד. status: approved = מאושר לכל המכשירים, pending = מוצע במסך האישור, rejected = לא להציע.",
+ "series": [
+  {
+   "id": "UC-ord3mB7djPPupIibHLqdA",
+   "title": "גבולות הגיון עם עידן שלי",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCYTuhQta56TImmjtO9s5K3g",
+   "title": "פודקאסט על המשמעות - תמיר דורטל",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCH0l7-ehkQFXs6aqfoNJ4ww",
+   "title": "דניאל דושי",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UClQgPMWUl2qPWbNkNu-o4jw",
+   "title": "All•in הבית של הפודקאסטים",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCc0PuZvZ_JcV7Xyn-7ek1xA",
+   "title": "Podicast",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCpXWUb-aRbHEtn8UW8vJKkw",
+   "title": "פודקאסט הקול",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UC_VrAKGMer2nRfHu6kx84Pg",
+   "title": "בית הפודיום",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UC0IoT4smcAoZdfLPR5_0p7w",
+   "title": "פודקאסט הפודיום",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UC_gwOFrP9S-z1Ys6phI75CA",
+   "title": "הכול פתוח עם אבי שושן",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCFflQ0uISx7S_wRJ0VfgfEQ",
+   "title": "כל הקלפים על השולחן עם משה רדמן",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCI_Ty71O74n-T4JPKn_1fXQ",
+   "title": "פודקאסט שולחן 4",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCJMc-b92EN-uOPkHBMVyrhw",
+   "title": "הפודקאסט של רז זאובר",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCdyNQdPJjERUhRKqRKhrnDg",
+   "title": "Speakers - ספיקרס",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCCPbiLGcW_hCi4xp2gzuARA",
+   "title": "iltalk",
+   "section": "pod.talk",
+   "status": "approved"
+  },
+  {
+   "id": "UCqDajcj-hMLKVYVWadENSPQ",
+   "title": "Sheva VC - הפודקאסט של עומרי כספי",
+   "section": "pod.money",
+   "status": "approved"
+  },
+  {
+   "id": "UCAOhqayez6INVCOLYLIM9OA",
+   "title": "ליצנות כלכלית",
+   "section": "pod.money",
+   "status": "approved"
+  },
+  {
+   "id": "UClr-PIyim1pBUcEG-mNhm9g",
+   "title": "אודיותר פודקאסטים",
+   "section": "pod.money",
+   "status": "approved"
+  },
+  {
+   "id": "UCHIFpmAnJMX57gU2X1usZ_A",
+   "title": "משה פבריקנט",
+   "section": "pod.money",
+   "status": "approved"
+  },
+  {
+   "id": "UCfq6lwKCnlIV91miLL6ORxw",
+   "title": "בית הפודיום - ספורט",
+   "section": "pod.sport",
+   "status": "approved"
+  },
+  {
+   "id": "UCjnaiY-Jf4UE0Q7724MasKg",
+   "title": "הינשוף",
+   "section": "pod.culture",
+   "status": "approved"
+  },
+  {
+   "id": "UCOcY4XChwkRarNb8sXCFmIA",
+   "title": "רשת עושים היסטוריה",
+   "section": "pod.culture",
+   "status": "approved"
+  },
+  {
+   "id": "UCiOx30xQLn15UBaXy8j4YGw",
+   "title": "מבט לאחור - רם עמדי",
+   "section": "pod.culture",
+   "status": "approved"
+  },
+  {
+   "id": "UCycBj_9Hx33AOV95j0hwmrA",
+   "title": "כאן הסכתים",
+   "section": "pod.kan",
+   "status": "approved"
+  },
+  {
+   "id": "UCPsil91i8gN0XLIbwl3vqsw",
+   "title": "Lonely Planet",
+   "section": "vod.travel",
+   "status": "approved"
+  },
+  {
+   "id": "UCoC47do520os_4DBMEFGg4A",
+   "title": "李子柒 Liziqi",
+   "section": "vod.nature",
+   "status": "approved"
+  },
+  {
+   "id": "UCQG_fzADCunBTV1KwjkfAQQ",
+   "title": "Dianxi Xiaoge 滇西小哥",
+   "section": "vod.nature",
+   "status": "approved"
+  },
+  {
+   "id": "UC4ijq8Cg-8zQKx8OH12dUSw",
+   "title": "Kara and Nate",
+   "section": "vod.travel",
+   "status": "pending"
+  },
+  {
+   "id": "UCDTINI9skkeZNY2ZXnBqIkQ",
+   "title": "Eva zu Beck",
+   "section": "vod.travel",
+   "status": "pending"
+  },
+  {
+   "id": "UCt_NLJ4McJlCyYM-dSPRo7Q",
+   "title": "Lost LeBlanc",
+   "section": "vod.travel",
+   "status": "pending"
+  },
+  {
+   "id": "UCXulruMI7BHj3kGyosNa0jA",
+   "title": "Indigo Traveller",
+   "section": "vod.travel",
+   "status": "pending"
+  },
+  {
+   "id": "UCAL3JXZSzSm8AlZyD3nQdBA",
+   "title": "Primitive Technology",
+   "section": "vod.nature",
+   "status": "pending"
+  },
+  {
+   "id": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+   "title": "MrBeast",
+   "section": "vod.exclusive",
+   "status": "pending"
+  },
+  {
+   "id": "UC4PooiX37Pld1T8J5SYT-SQ",
+   "title": "Good Mythical Morning",
+   "section": "vod.exclusive",
+   "status": "pending"
+  },
+  {
+   "id": "UCRijo3ddMTht_IHyNSNXpNQ",
+   "title": "Dude Perfect",
+   "section": "vod.exclusive",
+   "status": "pending"
+  }
+ ]
+}
