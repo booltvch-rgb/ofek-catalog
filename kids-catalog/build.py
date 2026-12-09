@@ -4,6 +4,7 @@ No video downloads, scraping YouTube, or access to user accounts. Secrets via en
 """
 import argparse, collections, datetime as dt, hashlib, html.parser, json, os, re, sys, time, urllib.parse as U, urllib.request as R, urllib.error, xml.etree.ElementTree as ET
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from schedule import ANCHOR, deduplicate, schedule, end, norm
 from live_sources import refresh as refresh_live
 BASE=Path(__file__).resolve().parent
@@ -12,9 +13,45 @@ UA='BoolTVPlusKidsCatalog/1.5 (public catalog; contact: https://github.com/boolt
 KEY=os.environ.get('YT_API_KEY','')
 QMAX=min(2900,int(os.environ.get('KIDS_QUOTA_LIMIT','2900')))
 Q=0
+SEARCH_CALLS=0
+SEARCH_MAX=3
+API_STOP=None
+SEARCH_STOP=None
 REPORT={'generated_at':dt.datetime.fromtimestamp(NOW,dt.timezone.utc).isoformat(),'quota_budget':QMAX,'discovery':[],'sources':[],'warnings':[]}
 class Budget(Exception): pass
 class ScanDeferred(Exception): pass
+class SearchDeferred(Exception): pass
+
+def quota_day(now=NOW):
+    return dt.datetime.fromtimestamp(now,ZoneInfo('America/Los_Angeles')).date().isoformat()
+
+def api_reasons(error):
+    """Read only machine-readable error codes; never log URL, key or API message."""
+    try:
+        body=json.loads(error.read(65536))
+        e=body.get('error',{})
+        raw=[x.get('reason','') for x in e.get('errors',[]) if isinstance(x,dict)]
+        raw += [x.get('reason','') for x in e.get('details',[]) if isinstance(x,dict)]
+        return sorted(set(x for x in raw if isinstance(x,str) and re.fullmatch(r'[A-Za-z0-9_]{1,80}',x))) or ['unknown']
+    except Exception: return ['unknown']
+
+def classify_api_error(method,status,reasons):
+    codes={x.replace('_','').lower() for x in reasons}
+    quota={'quotaexceeded','dailylimitexceeded','resourceexhausted','ratelimitexceeded','userratelimitexceeded','servinglimitexceeded','limitexceeded','dailylimitexceededunreg'}
+    credential={'keyinvalid','apikeyinvalid','apikeyserviceblocked','apikeyipaddressblocked','apikeyhttpreferrerblocked','accessnotconfigured','servicedisabled','iprefererblocked','autherror','unauthorized','permissiondenied','insufficientpermissions'}
+    resource={'playlistitemsnotaccessible','playlistforbidden','channelforbidden','videoforbidden','forbidden','playlistnotfound','channelnotfound','videonotfound'}
+    if status==401 or codes & credential: return 'global'
+    if codes & quota or status==429: return 'search' if method=='search' else 'global'
+    if status==403 and not codes.issubset(resource): return 'global'
+    return 'resource'
+
+def reviewed(item):
+    return any(item.get(k) for k in ('reviewed_channel_ids','reviewed_handles','reviewed_usernames','reviewed_playlist_ids'))
+
+FIRST_KEYS=['he-tutitu','pingu','shaun-the-sheep','grizzy-lemmings','he-masha','he-cocomelon','booba','oddbods','om-nom-stories','mio-mao']
+def initial_order(item):
+    return (not reviewed(item), FIRST_KEYS.index(item['key']) if item['key'] in FIRST_KEYS else len(FIRST_KEYS), item['key'])
+
 
 def read_json(p, default):
     try: return json.loads(p.read_text('utf-8'))
@@ -185,16 +222,34 @@ def official_refs(item):
     return refs
 
 def yt(method,**params):
-    global Q
-    # Count each attempted request, including retries. API error never logs the key.
-    cost=100 if method=='search' else 1
-    if Q+cost>QMAX: raise Budget('daily quota ceiling reached')
+    global Q,SEARCH_CALLS,API_STOP,SEARCH_STOP
+    if API_STOP: raise Budget(API_STOP)
+    is_search=method=='search'
+    if is_search and (SEARCH_STOP or SEARCH_CALLS>=SEARCH_MAX):
+        raise SearchDeferred(SEARCH_STOP or 'search budget reached')
+    # Conservative internal budget (also compatible with older quota accounting).
+    # Google now has separate search and metadata buckets; count search calls separately.
+    cost=100 if is_search else 1
+    if Q+cost>QMAX: raise Budget('daily local quota ceiling reached')
     Q+=cost
+    if is_search: SEARCH_CALLS+=1
     url='https://www.googleapis.com/youtube/v3/'+method
     rq=R.Request(url+'?'+U.urlencode({'key':KEY,**params}),headers={'User-Agent':UA})
     try:
         with R.urlopen(rq,timeout=30) as r: return json.load(r)
-    except urllib.error.HTTPError as e: raise RuntimeError(f'YouTube {method}: HTTP {e.code}') from None
+    except urllib.error.HTTPError as e:
+        reasons=api_reasons(e)
+        scope=classify_api_error(method,e.code,reasons)
+        msg=f'YouTube {method}: HTTP {e.code} ({",".join(reasons)})'
+        REPORT.setdefault('api_errors',[]).append({'method':method,'http':e.code,'reasons':reasons,'scope':scope})
+        print(msg,flush=True)
+        if scope=='global':
+            API_STOP=msg
+            raise Budget(msg) from None
+        if scope=='search':
+            SEARCH_STOP=msg
+            raise SearchDeferred(msg) from None
+        raise RuntimeError(msg) from None
     except OSError: raise RuntimeError(f'YouTube {method}: network failure') from None
 
 def ypages(method,**params):
@@ -243,12 +298,17 @@ def eligible(v,item,source,playlist_map,blocked):
     thumbs=s.get('thumbnails',{});image=next((thumbs[x]['url'] for x in ('medium','high','default') if thumbs.get(x,{}).get('url')),'')
     return {'v':vid,'d':d,'b':f'{source["id"]}|{bucket}|{pub}','c':d>item.get('compilation_threshold_sec',1200) or bool(re.search(r'\bcompilation\b|אוסף|מקבץ',title,re.I)),'title':title,'image':image,'source':source['id'],'made_for_kids':st.get('madeForKids',False)},''
 
-def resolve(item,state):
-    sources=[]; official=official_refs(item) if item.get('language_group')!='hebrew' or not (item.get('reviewed_channel_ids') or item.get('reviewed_handles') or item.get('reviewed_usernames')) else set(); manual_ids=set(item.get('reviewed_channel_ids',[]));manual_handles=set(item.get('reviewed_handles',[]));manual_users=set(item.get('reviewed_usernames',[]));
-    wdids=set(item.get('wikidata',{}).get('P2397',[])); ref_order=[]
-    for x in item.get('channel_ids',[])+sorted(wdids): ref_order.append(('id',x))
-    ref_order += [('forHandle',h) for h in item.get('handles',[])]
-    ref_order += [('forUsername',u) for u in item.get('usernames',[])]
+def resolve(item,state,reviewed_only=False,allow_search=False):
+    sources=[]
+    official=official_refs(item) if not reviewed_only and (item.get('language_group')!='hebrew' or not reviewed(item)) else set()
+    manual_ids=set(item.get('reviewed_channel_ids',[]));manual_handles=set(item.get('reviewed_handles',[]));manual_users=set(item.get('reviewed_usernames',[]))
+    wdids=set(item.get('wikidata',{}).get('P2397',[]))
+    # Explicitly reviewed references first; do not spend the first-run budget on speculative matches.
+    ref_order=[('id',x) for x in sorted(manual_ids)]+[('forHandle',h) for h in sorted(manual_handles)]+[('forUsername',u) for u in sorted(manual_users)]
+    if not reviewed_only:
+        ref_order += [('id',x) for x in item.get('channel_ids',[])+sorted(wdids)]
+        ref_order += [('forHandle',h) for h in item.get('handles',[])]
+        ref_order += [('forUsername',u) for u in item.get('usernames',[])]
     # A publisher-linked playlist can prove its own owner without treating the
     # rest of that publisher's uploads as the requested series.
     for pid in item.get('reviewed_playlist_ids',[]):
@@ -262,7 +322,7 @@ def resolve(item,state):
         if owner and re.fullmatch(r'UC[A-Za-z0-9_-]{22}',owner):
             manual_ids.add(owner);ref_order.append(('id',owner))
     ref_order += sorted(official)
-    ref_order += [x for v in item.get('wiki_links',[]) if (x:=yt_ref(v))]
+    if not reviewed_only: ref_order += [x for v in item.get('wiki_links',[]) if (x:=yt_ref(v))]
     seen=set()
     cache=state.setdefault('refs',{})
     for kind,value in dict.fromkeys(ref_order):
@@ -286,16 +346,18 @@ def resolve(item,state):
     if not sources:
         # An expensive search is only for review, never auto-trust the search ranking.
         searched=state.setdefault('searched',{})
-        if item['key'] not in searched and Q+100<=QMAX-200:
-            j=yt('search',part='snippet',type='channel',q=item['name_en']+' official',maxResults=5)
-            searched[item['key']]={'at':NOW,'candidates':[{'id':x.get('id',{}).get('channelId'),'title':x.get('snippet',{}).get('title')} for x in j.get('items',[])]}
+        if allow_search and item['key'] not in searched and Q+100<=QMAX-200:
+            try:
+                j=yt('search',part='snippet',type='channel',q=item['name_en']+' official',maxResults=5)
+                searched[item['key']]={'at':NOW,'candidates':[{'id':x.get('id',{}).get('channelId'),'title':x.get('snippet',{}).get('title')} for x in j.get('items',[])]}
+            except SearchDeferred: pass
         REPORT['sources'].append({'key':item['key'],'status':'no-verified-channel','search_candidates':searched.get(item['key'],{}).get('candidates',[])})
     return sources
 
 def scan_channel(source, old, pending):
     """One raw channel snapshot shared by all its virtual series. Persist cursors
     on budget exhaustion; resume tomorrow instead of repeating massive uploads."""
-    cid=source['id']; start_quota=Q; slice_limit=450
+    cid=source['id']; start_quota=Q; slice_limit=100
     if not pending:
         ch=next(iter(yt('channels',part='snippet,contentDetails,statistics',id=cid).get('items',[])),None)
         if not ch: return None
@@ -309,6 +371,7 @@ def scan_channel(source, old, pending):
                         'playlists':[],'playlist_index':0,'detail_index':0})
     def request(method,**kw):
         if Q-start_quota>=slice_limit: raise ScanDeferred('channel slice reached; cursor saved')
+        pending['at']=NOW
         return yt(method,**kw)
     def paged(method,token,**kw):
         return request(method,maxResults=50,**kw,**({'pageToken':token} if token else {}))
@@ -351,6 +414,35 @@ def scan_channel(source, old, pending):
     return {'ids':pending['ids'],'details':pending['details'],'playlist_map':pending['playlist_map'],'playlist_titles':pending['playlist_titles'],
             'full_at':NOW if full else old['full_at'],'last_scan':NOW,'logo':source['logo'],'expected':pending['expected'],'full':full}
 
+def bootstrap_scan(source,pages=3):
+    """Small verified initial window; never presented as a completed uploads scan.
+    The independent resumable full scan still enumerates every upload and playlist.
+    """
+    cid=source['id']
+    uploads=source.get('channel',{}).get('contentDetails',{}).get('relatedPlaylists',{}).get('uploads')
+    if not uploads: return None
+    ids=[]; token=''
+    for _ in range(pages):
+        j=yt('playlistItems',part='contentDetails',playlistId=uploads,maxResults=50,**({'pageToken':token} if token else {}))
+        ids += [i.get('contentDetails',{}).get('videoId') for i in j.get('items',[]) if i.get('contentDetails',{}).get('videoId')]
+        token=j.get('nextPageToken','')
+        if not token: break
+    ids=list(dict.fromkeys(ids)); details={}
+    for batch in chunks(ids):
+        j=yt('videos',part='contentDetails,status,snippet,liveStreamingDetails',id=','.join(batch))
+        for v in j.get('items',[]):
+            # The metadata must confirm the exact reviewed uploader.
+            if v.get('snippet',{}).get('channelId')==cid: details[v['id']]=v
+    return {'ids':ids,'details':details,'playlist_map':{},'playlist_titles':{},'logo':source.get('logo',''),'last_scan':NOW,
+            'expected':int(source.get('channel',{}).get('statistics',{}).get('videoCount',0)),'full':False,'bootstrap':True}
+
+def save_series(saved,item,accepted,source_ids,logo,coverage):
+    key=item['key']; prior=saved.get(key,{})
+    cycles=schedule(key,accepted,prior.get('cycles',[]),NOW)
+    saved[key]={'item':{k:item.get(k,'') for k in ('key','qid','name_he','name_en','age','country','language_group')},
+                'source_channels':source_ids,'logo':logo,'cycles':cycles,'videos':{x['v']:x for x in accepted},
+                'last_scan':NOW,'coverage':coverage}
+
 def filter_scan(item,source,scan,blocked):
     reasons=collections.Counter();videos=[];source={**source,'playlist_titles':scan.get('playlist_titles',{})}
     for i in scan['ids']:
@@ -387,55 +479,114 @@ def publish(out,channels,metadata):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--sources',type=Path,default=BASE/'sources.json');ap.add_argument('--state',type=Path,default=BASE/'.state/state.json');ap.add_argument('--out',type=Path,default=BASE/'out');a=ap.parse_args()
+    global Q,SEARCH_CALLS,API_STOP,SEARCH_STOP
     config=read_json(a.sources,{}); state=read_json(a.state,{})
     if not KEY: sys.exit('Missing YT_API_KEY GitHub Secret. No catalog was generated.')
-    try: discovered=discover(config);state['discovered']=discovered
-    except Exception as e:
-        REPORT['warnings'].append('discovery failed: '+str(e));discovered=state.get('discovered',config['series']+config.get('additional_candidates',[]))
-        # New config is authoritative even if Wikimedia is temporarily unavailable.
-        discovered=list({x['key']:x for x in [*discovered,*config['series'],*config.get('additional_candidates',[])] if not x.get('review_pending')}.values())
-    discovered=with_hebrew(discovered,config)
-    live=refresh_live(config,state,yt,NOW,REPORT,lambda: QMAX-Q)
-    write_json(a.state,state)
-    # Resolve and scan one series at a time. Most overdue first; unfinished work gets priority tomorrow.
-    scans=state.setdefault('channel_scans',{}); pending_scans=state.setdefault('pending_scans',{}); attempted=set(); saved=state.setdefault('series',{}); blocked=set(config.get('blocked_video_ids',[])); channels=[]; metadata={}
-    for item in sorted(discovered,key=lambda x:(0 if x.get('reviewed_channel_ids') or x.get('reviewed_handles') or x.get('reviewed_usernames') or x.get('reviewed_playlist_ids') else 1,saved.get(x['key'],{}).get('last_scan',0),x['key'])):
-        key=item['key']; prior=saved.get(key,{})
+    day=quota_day(); ledger=state.get('quota_ledger',{})
+    if ledger.get('day')==day:
+        Q=max(0,int(ledger.get('estimated_units',0)))
+        SEARCH_CALLS=max(0,int(ledger.get('search_calls',0)))
+    start_q=Q; start_search=SEARCH_CALLS
+    def checkpoint():
+        state['quota_ledger']={'day':day,'estimated_units':Q,'search_calls':SEARCH_CALLS}
+        write_json(a.state,state)
+    # Wikimedia discovery does not need YouTube quota. Cache it for a week and retain reviewed seeds.
+    discovered=state.get('discovered',[])
+    if not discovered or NOW-state.get('discovered_at',0)>=7*DAY:
         try:
-            sources=resolve(item,state)
+            discovered=discover(config);state['discovered']=discovered;state['discovered_at']=NOW
+        except Exception as e:
+            REPORT['warnings'].append('discovery failed: '+type(e).__name__)
+    seed_rows=config['series']+config.get('additional_candidates',[])
+    by_key={x['key']:x for x in discovered if not x.get('review_pending')}
+    for seed in seed_rows:
+        if not seed.get('review_pending') and norm(seed['name_en']) not in {norm(x) for x in config['excluded_series']}:
+            by_key[seed['key']]={**by_key.get(seed['key'],{}),**seed}
+    discovered=with_hebrew(list(by_key.values()),config)
+    scans=state.setdefault('channel_scans',{}); pending_scans=state.setdefault('pending_scans',{})
+    boot_scans=state.setdefault('bootstrap_scans',{}); attempts=state.setdefault('series_attempts',{})
+    saved=state.setdefault('series',{}); blocked=set(config.get('blocked_video_ids',[])); channels=[]; metadata={}
+    # Stage 1: give each reviewed channel a small real, API-validated initial schedule.
+    # Do not wait for a huge library's complete scan before any channel can be viewed.
+    boot_limit=min(QMAX, Q+450)
+    for item in sorted(discovered,key=initial_order):
+        key=item['key']
+        if API_STOP or Q>=boot_limit: break
+        if not reviewed(item) or key in saved or item.get('require_reviewed_playlist') or item.get('playlist_ids'): continue
+        try:
+            sources=resolve(item,state,reviewed_only=True)
+            accepted=[]; source_ids=[]; logo=''
+            for source in sources:
+                if Q>=boot_limit: break
+                cid=source['id']; scan=scans.get(cid) or boot_scans.get(cid)
+                if scan is None or (scan.get('bootstrap') and NOW-scan.get('last_scan',0)>=DAY):
+                    scan=bootstrap_scan(source)
+                    if scan: boot_scans[cid]=scan
+                if not scan: continue
+                source_ids.append(cid); accepted+=filter_scan(item,source,scan,blocked); logo=logo or scan.get('logo','')
+            accepted=deduplicate(list({x['v']:x for x in accepted}.values()),source_ids)
+            if enough_content(item,accepted):
+                save_series(saved,item,accepted,source_ids,logo,'initial-window')
+                REPORT['sources'].append({'key':key,'status':'initial-schedule-ready','eligible':len(accepted)})
+        except Budget as e:
+            REPORT['warnings'].append('initial scan paused: '+str(e));break
+        except Exception as e:
+            REPORT['warnings'].append(f'initial {key}: {type(e).__name__}: {e}')
+        finally: checkpoint()
+    # Stage 2: enumerate ALL uploads, playlists and metadata. Fair round-robin of series
+    # and persisted cursors, with bounded slices per large channel.
+    attempted=set()
+    for item in sorted(discovered,key=lambda x:(not reviewed(x),attempts.get(x['key'],0),initial_order(x))):
+        if API_STOP or Q>=QMAX: break
+        key=item['key']; prior=saved.get(key,{})
+        attempts[key]=NOW
+        try:
+            sources=resolve(item,state,allow_search=False)
             if not sources:
-                saved.pop(key,None)
+                # A failed or empty resolution is not proof that a formerly valid channel vanished.
                 continue
-            accepted=[]; source_ids=[];logo=''
+            accepted=[]; source_ids=[]; logo=''; complete=True
             for source in sources:
                 cid=source['id'];old=scans.get(cid,{})
-                # All logical channels using this source reuse the same raw metadata.
                 scan=old if old and NOW-old.get('last_scan',0)<12*3600 else None
                 if scan is None and cid not in attempted:
                     attempted.add(cid);pending=pending_scans.setdefault(cid,{})
                     try:
                         scan=scan_channel(source,old,pending)
-                        if scan is not None: scans[cid]=scan
-                        pending_scans.pop(cid,None)
+                        if scan is not None:
+                            scans[cid]=scan; boot_scans.pop(cid,None)
+                            pending_scans.pop(cid,None)
                     except ScanDeferred:
                         REPORT['sources'].append({'key':key,'channel_id':cid,'status':'partial-scan-resume-next-run'})
                         scan=old or None
                 if scan is None: scan=old or None
+                if cid in pending_scans or scan is None: complete=False
                 if scan is None: continue
                 source_ids.append(cid);accepted+=filter_scan(item,source,scan,blocked);logo=logo or scan.get('logo','')
-                write_json(a.state,state)
+                checkpoint()
+            if not complete and prior:
+                # Retain the previously validated window/full catalog while remaining sources are scanned.
+                accepted += [v for v in prior.get('videos',{}).values() if v['v'] not in blocked]
+                source_ids=list(dict.fromkeys(source_ids+prior.get('source_channels',[])))
+                logo=logo or prior.get('logo','')
             accepted=deduplicate(list({x['v']:x for x in accepted if x['v'] not in blocked}.values()),source_ids)
             if enough_content(item,accepted):
-                cycles=schedule(key,accepted,prior.get('cycles',[]),NOW)
-                saved[key]={'item':{k:item.get(k,'') for k in ('key','qid','name_he','name_en','age','country','language_group')},'source_channels':source_ids,'logo':logo,'cycles':cycles,'videos':{x['v']:x for x in accepted},'last_scan':NOW}
-            else:
-                if accepted or not any(src['id'] in pending_scans for src in sources): saved.pop(key,None)
-                REPORT['sources'].append({'key':key,'status':'insufficient-eligible-content','eligible':len(accepted),'duration_sec':sum(v['d'] for v in accepted),'minimum_videos':item.get('min_videos',1),'minimum_duration_sec':item.get('min_total_seconds',1)})
-        except Budget:
-            REPORT['warnings'].append(f'quota ceiling: deferred {key} and remaining series');break
+                coverage='full-uploads' if complete else prior.get('coverage','initial-window')
+                # Do not extend the age of stale data just because a scan was deferred.
+                if complete or not prior or set(v['v'] for v in accepted)!=set(prior.get('videos',{})):
+                    save_series(saved,item,accepted,source_ids,logo,coverage)
+            elif complete:
+                saved.pop(key,None)
+                REPORT['sources'].append({'key':key,'status':'insufficient-eligible-content','eligible':len(accepted),'duration_sec':sum(v['d'] for v in accepted)})
+        except Budget as e:
+            REPORT['warnings'].append(f'full scan paused at {key}: {e}');break
         except Exception as e:
             REPORT['warnings'].append(f'{key}: {type(e).__name__}: {e}')
-        finally: write_json(a.state,state)
+        finally: checkpoint()
+    # Live source lookups are optional and come AFTER the official uploads. Search has a
+    # deliberately tiny budget; the source-level verifier still applies all existing restrictions.
+    live=refresh_live(config,state,yt,NOW,REPORT,lambda: 0 if API_STOP else QMAX-Q,max_cost=150)
+    checkpoint()
     # Only publish recently refreshed entries. Preserve clocks through temporary API failures.
     discovered_keys={x['key'] for x in discovered}
     by_discovery={x['key']:x for x in discovered}
@@ -445,7 +596,7 @@ def main():
         if not vids: continue
         cycles=schedule(key,list(vids.values()),s['cycles'],NOW);s['cycles']=cycles
         c={**s['item'],'language_group':by_discovery[key].get('language_group','silent'),'logo':s['logo'],'source_channels':s['source_channels'],'cycle':cycles[0],'next_cycle':cycles[1],'cycles':cycles}
-        c['live_sources']=live.get(key,[])
+        c['live_sources']=live.get(key,[]);c['coverage']=s.get('coverage','unknown')
         channels.append(c);metadata.update({v:{k:x[k] for k in ('title','image','source','made_for_kids')} for v,x in vids.items()})
         for cy in cycles:
             if cy.get('warnings'): REPORT['warnings'].append({'key':key,'cycle':cy['index'],'constraints':cy['warnings']})
@@ -458,13 +609,20 @@ def main():
     # Trim stale raw data; don't publish partial or empty replacement on total failure.
     state.pop('scans',None)
     state['channel_scans']={k:v for k,v in scans.items() if NOW-v.get('full_at',0)<30*DAY}
-    state['pending_scans']={k:v for k,v in pending_scans.items() if NOW-v.get('at',NOW)<30*DAY}
+    state['pending_scans']={k:v for k,v in pending_scans.items() if v and NOW-v.get('at',NOW)<30*DAY}
+    state['bootstrap_scans']={k:v for k,v in boot_scans.items() if NOW-v.get('last_scan',0)<7*DAY}
     state['series']={k:v for k,v in saved.items() if NOW-v.get('last_scan',0)<30*DAY}
     state['refs']={k:v for k,v in state.get('refs',{}).items() if NOW-v.get('at',0)<30*DAY}
     state['searched']={k:({'at':v['at'],'candidates':[]} if NOW-v.get('at',0)>=30*DAY else v) for k,v in state.get('searched',{}).items()}
     REPORT.update({'quota_used':Q,'published_channels':len(channels),'published_videos':len(metadata),'seed_count':len(config['series']),'additional_silent_candidates':len(config.get('additional_candidates',[])),'hebrew_seeds':len(config.get('hebrew_series',[])),'live_first_channels':sum(bool(c.get('live_sources')) for c in channels),'published_by_language':dict(collections.Counter(c.get('language_group') or 'silent' for c in channels))})
-    write_json(a.state,state);write_json(a.out/'kids-report.json',REPORT)
-    if not channels: sys.exit('No verified eligible channels; report saved; existing publication unchanged.')
+    REPORT.update({'quota_day_pt':day,'estimated_units_this_run':Q-start_q,'search_calls_this_run':SEARCH_CALLS-start_search,
+                   'api_stop_reason':API_STOP,'search_stop_reason':SEARCH_STOP,
+                   'coverage':dict(collections.Counter(c.get('coverage','live-only') for c in channels)),
+                   'pending_full_scans':len(state['pending_scans'])})
+    checkpoint();write_json(a.out/'kids-report.json',REPORT)
+    print('Diagnostics:',json.dumps({k:REPORT[k] for k in ('published_channels','published_videos','coverage','estimated_units_this_run','api_stop_reason','search_stop_reason','pending_full_scans')},ensure_ascii=False),flush=True)
+    if not channels or not metadata:
+        sys.exit('No verified virtual schedule; report saved; previous publication unchanged.')
     publish(a.out,channels,metadata)
     print(f'Published {len(channels)} channels / {len(metadata)} eligible video references / {Q} quota units')
 if __name__=='__main__': main()

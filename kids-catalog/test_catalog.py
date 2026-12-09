@@ -111,4 +111,34 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(build.filter_scan({'key':'one','required_title_terms':['Episode a']},source,scan,set())),1)
         self.assertEqual(len(calls),before)
 
+    def test_error_reason_and_global_stop(self):
+        import io
+        from urllib.error import HTTPError
+        error=HTTPError('https://example.invalid/?key=secret',403,'Forbidden',{},io.BytesIO(b'{"error":{"errors":[{"reason":"quotaExceeded","message":"secret"}]}}'))
+        self.assertEqual(build.api_reasons(error),['quotaExceeded'])
+        self.assertEqual(build.classify_api_error('channels',403,['quotaExceeded']),'global')
+        self.assertEqual(build.classify_api_error('search',403,['quotaExceeded']),'search')
+        self.assertEqual(build.classify_api_error('playlistItems',403,['playlistItemsNotAccessible']),'resource')
+        self.assertEqual(build.classify_api_error('channels',403,['API_KEY_SERVICE_BLOCKED']),'global')
+        error=HTTPError('https://example.invalid/?key=secret',403,'Forbidden',{},io.BytesIO(b'{"error":{"errors":[{"reason":"quotaExceeded"}]}}'))
+        with mock.patch.object(build,'Q',0),mock.patch.object(build,'API_STOP',None),mock.patch.object(build.R,'urlopen',side_effect=error) as request:
+            with self.assertRaises(build.Budget): build.yt('channels',id='x')
+            with self.assertRaises(build.Budget): build.yt('videos',id='x')
+            self.assertEqual(request.call_count,1)
+            self.assertNotIn('secret',build.API_STOP)
+    def test_bootstrap_is_verified_partial_and_prioritizes_reviewed(self):
+        cid='UC'+'a'*22
+        source={'id':cid,'channel':{'contentDetails':{'relatedPlaylists':{'uploads':'UU'}},'statistics':{'videoCount':'600'}},'logo':''}
+        def fake(method,**kw):
+            if method=='playlistItems':
+                return {'items':[{'contentDetails':{'videoId':'a'*11}},{'contentDetails':{'videoId':'b'*11}}],'nextPageToken':'next'}
+            if method=='videos':
+                return {'items':[{'id':'a'*11,'snippet':{'channelId':cid}},{'id':'b'*11,'snippet':{'channelId':'other'}}]}
+            raise AssertionError(method)
+        with mock.patch.object(build,'yt',fake): scan=build.bootstrap_scan(source,pages=1)
+        self.assertTrue(scan['bootstrap']);self.assertFalse(scan['full'])
+        self.assertEqual(set(scan['details']),{'a'*11})
+        self.assertEqual(scan['expected'],600)
+        self.assertLess(build.initial_order({'key':'he-tutitu','reviewed_channel_ids':[cid]}),build.initial_order({'key':'aaa'}))
+
 if __name__=='__main__': unittest.main()

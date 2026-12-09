@@ -1,7 +1,8 @@
 name: BOOLTV PLUS kids catalog
 on:
   schedule:
-    - cron: '0 3 * * *'
+    # After midnight Pacific (Google daily quota reset), leaving room for the existing Ofek scan.
+    - cron: '15 9 * * *'
   workflow_dispatch:
   push:
     branches: [main]
