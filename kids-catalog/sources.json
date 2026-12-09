@@ -1,0 +1,3077 @@
+{
+  "schema": 1,
+  "excluded_series": [
+    "Masha and the Bear",
+    "KikoRiki",
+    "Smeshariki",
+    "Смешарики"
+  ],
+  "series": [
+    {
+      "key": "duck-tv",
+      "name_en": "Duck TV",
+      "name_he": "דאק TV",
+      "age": "0–3",
+      "country": "SK",
+      "wiki": "Duck TV",
+      "aliases": [
+        "duck tv",
+        "ducktv"
+      ],
+      "channel_ids": [
+        "UCU1W5X9WZcwJiBRG25eO-Wg"
+      ],
+      "handles": [
+        "@ducktv"
+      ],
+      "official_site": "https://www.ducktv.tv/",
+      "language_group": "silent",
+      "reviewed_channel_ids": [
+        "UCU1W5X9WZcwJiBRG25eO-Wg"
+      ],
+      "reviewed_handles": [
+        "@ducktv"
+      ],
+      "evidence": "https://www.youtube.com/channel/UCU1W5X9WZcwJiBRG25eO-Wg"
+    },
+    {
+      "key": "shaun-the-sheep",
+      "name_en": "Shaun the Sheep",
+      "name_he": "שון כבשון",
+      "age": "3+",
+      "country": "GB",
+      "wiki": "Shaun the Sheep",
+      "aliases": [
+        "shaun the sheep",
+        "shaun das schaf",
+        "la oveja shaun",
+        "shaun o carneiro"
+      ],
+      "channel_ids": [
+        "UCS7H8U-n5mINVJjJsaRtGHg"
+      ],
+      "handles": [
+        "@shaunthesheepofficial",
+        "@shaundasschaf",
+        "@laovejashaunoficial",
+        "@shaunocarneirooficial",
+        "@shaunthesheepjapan",
+        "@shaunthesheepkorea",
+        "@shaunthesheepviệtnam"
+      ],
+      "official_site": "https://www.shaunthesheep.com/",
+      "reviewed_handles": [
+        "@shaunthesheepofficial",
+        "@shaundasschaf",
+        "@laovejashaunoficial",
+        "@shaunocarneirooficial",
+        "@shaunthesheepjapan",
+        "@shaunthesheepkorea",
+        "@shaunthesheepviệtnam"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=IEPNwMLtOyk",
+      "exclude_title_terms": [
+        "learning time with timmy",
+        "arts and crafts",
+        "farmageddon trailer"
+      ],
+      "language_group": "silent",
+      "reviewed_channel_ids": [
+        "UCS7H8U-n5mINVJjJsaRtGHg"
+      ]
+    },
+    {
+      "key": "timmy-time",
+      "name_en": "Timmy Time",
+      "name_he": "טימי",
+      "age": "2–5",
+      "country": "GB",
+      "wiki": "Timmy Time",
+      "aliases": [
+        "timmy time"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@timmyandfriendsofficial"
+      ],
+      "official_site": "https://www.aardman.com/film-tv-games/timmy-time/",
+      "required_title_terms": [
+        "timmy time"
+      ],
+      "exclude_title_terms": [
+        "learning time",
+        "voiceover",
+        "voice over",
+        "narrated",
+        "learn english"
+      ],
+      "max_single_duration": 0,
+      "require_reviewed_playlist": true,
+      "evidence": "https://www.aardman.com/film-tv-games/timmy-time/",
+      "language_group": "silent"
+    },
+    {
+      "key": "pingu",
+      "name_en": "Pingu",
+      "name_he": "פינגו",
+      "age": "2–6",
+      "country": "CH",
+      "wiki": "Pingu",
+      "aliases": [
+        "pingu"
+      ],
+      "channel_ids": [
+        "UCM88mtSE0zRTn5ae4EbYcuw"
+      ],
+      "handles": [
+        "@Pingu"
+      ],
+      "language_group": "silent",
+      "reviewed_channel_ids": [
+        "UCM88mtSE0zRTn5ae4EbYcuw"
+      ],
+      "reviewed_handles": [
+        "@Pingu"
+      ],
+      "evidence": "https://www.wikidata.org/wiki/Q685225"
+    },
+    {
+      "key": "molang",
+      "name_en": "Molang",
+      "name_he": "מולאנג",
+      "age": "0–4",
+      "country": "FR",
+      "wiki": "Molang",
+      "aliases": [
+        "molang"
+      ],
+      "channel_ids": [
+        "UCUkslTRrWDdmZmncHpb9sLQ"
+      ],
+      "reviewed_channel_ids": [
+        "UCUkslTRrWDdmZmncHpb9sLQ"
+      ],
+      "handles": [
+        "@Molang"
+      ],
+      "official_site": "https://molang.com/",
+      "evidence": "https://www.youtube.com/@Molang",
+      "exclude_title_terms": [
+        "molang youtuber",
+        "music video",
+        "reveries",
+        "livestream",
+        "live for kids",
+        "multiverse",
+        "sims4"
+      ],
+      "language_group": "silent"
+    },
+    {
+      "key": "booba",
+      "name_en": "Booba",
+      "name_he": "בובה",
+      "age": "2–6",
+      "country": "RU/CY",
+      "wiki": "Booba (TV series)",
+      "aliases": [
+        "booba",
+        "буба"
+      ],
+      "channel_ids": [
+        "UCKS1HX4moHCcDBZnM9k4giw"
+      ],
+      "handles": [
+        "@Booba"
+      ],
+      "official_site": "https://www.3dsparrow.com/booba",
+      "language_group": "silent",
+      "reviewed_channel_ids": [
+        "UCKS1HX4moHCcDBZnM9k4giw"
+      ],
+      "reviewed_handles": [
+        "@Booba"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=Bgq7OsLB3qw",
+      "exclude_title_terms": [
+        "booba kitchen",
+        "song",
+        "nursery rhyme",
+        "learn colors",
+        "music video"
+      ]
+    },
+    {
+      "key": "krtek",
+      "name_en": "The Little Mole",
+      "name_he": "השפרפרת",
+      "age": "2–6",
+      "country": "CZ",
+      "wiki": "The Mole (animated character)",
+      "aliases": [
+        "krtek",
+        "the little mole",
+        "krteček"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "require_reviewed_playlist": true,
+      "language_group": "silent"
+    },
+    {
+      "key": "pat-mat",
+      "name_en": "Pat & Mat",
+      "name_he": "פט ומט",
+      "age": "4+",
+      "country": "CZ",
+      "wiki": "Pat & Mat",
+      "aliases": [
+        "pat & mat",
+        "pat a mat",
+        "pat and mat"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent"
+    },
+    {
+      "key": "pui-pui-molcar",
+      "name_en": "PUI PUI Molcar",
+      "name_he": "פוי פוי מולקאר",
+      "age": "3+",
+      "country": "JP",
+      "wiki": "Pui Pui Molcar",
+      "aliases": [
+        "molcar",
+        "モルカー"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent"
+    },
+    {
+      "key": "oggy",
+      "name_en": "Oggy and the Cockroaches",
+      "name_he": "אוגי והמקקים",
+      "age": "5+",
+      "country": "FR",
+      "wiki": "Oggy and the Cockroaches",
+      "aliases": [
+        "oggy"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "official_site": "https://xilam.com/",
+      "exclude_title_terms": [
+        "oggy oggy",
+        "next generation",
+        "oggy & friends"
+      ],
+      "language_group": "silent"
+    },
+    {
+      "key": "zig-sharko",
+      "name_en": "Zig & Sharko",
+      "name_he": "זיג ושארקו",
+      "age": "5+",
+      "country": "FR",
+      "wiki": "Zig & Sharko",
+      "aliases": [
+        "zig & sharko",
+        "zig and sharko",
+        "zig et sharko"
+      ],
+      "channel_ids": [
+        "UCcKJJuOe2tOqgrKw0Gks-sw"
+      ],
+      "handles": [
+        "@ZigandSharko",
+        "@zigesharko"
+      ],
+      "official_site": "https://xilam.com/",
+      "reviewed_channel_ids": [
+        "UCcKJJuOe2tOqgrKw0Gks-sw"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=ad1oZteAHoc",
+      "reviewed_handles": [
+        "@ZigandSharko"
+      ],
+      "exclude_title_terms": [
+        "live |",
+        "live 🔴",
+        "making-of"
+      ],
+      "language_group": "silent"
+    },
+    {
+      "key": "grizzy-lemmings",
+      "name_en": "Grizzy and the Lemmings",
+      "name_he": "גריזי והלמינגים",
+      "age": "5+",
+      "country": "FR",
+      "wiki": "Grizzy & the Lemmings",
+      "aliases": [
+        "grizzy and the lemmings",
+        "grizzy & the lemmings",
+        "grizzy et les lemmings"
+      ],
+      "channel_ids": [
+        "UCn9l4gU5mkmmlC2eiVu0LHw"
+      ],
+      "handles": [
+        "@GrizzylesLemmings"
+      ],
+      "reviewed_channel_ids": [
+        "UCn9l4gU5mkmmlC2eiVu0LHw"
+      ],
+      "evidence": "https://www.soupir-distribution.com/en/case-studies/grizzy",
+      "reviewed_handles": [
+        "@GrizzylesLemmings"
+      ],
+      "language_group": "silent"
+    },
+    {
+      "key": "larva",
+      "name_en": "Larva",
+      "name_he": "לארווה",
+      "age": "5+",
+      "country": "KR",
+      "wiki": "Larva (TV series)",
+      "aliases": [
+        "larva"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent"
+    },
+    {
+      "key": "lamput",
+      "name_en": "Lamput",
+      "name_he": "למפוט",
+      "age": "5+",
+      "country": "IN",
+      "wiki": "Lamput",
+      "aliases": [
+        "lamput"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "require_reviewed_playlist": true,
+      "language_group": "silent"
+    },
+    {
+      "key": "minuscule",
+      "name_en": "Minuscule",
+      "name_he": "מינוסקול",
+      "age": "4+",
+      "country": "FR",
+      "wiki": "Minuscule (TV series)",
+      "aliases": [
+        "minuscule"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent"
+    },
+    {
+      "key": "simons-cat",
+      "name_en": "Simon's Cat",
+      "name_he": "החתול של סיימון",
+      "age": "4+",
+      "country": "GB",
+      "wiki": "Simon's Cat",
+      "aliases": [
+        "simon's cat",
+        "simons cat"
+      ],
+      "channel_ids": [
+        "UCH6vXjt-BA7QHl0KnfL-7RQ"
+      ],
+      "handles": [],
+      "reviewed_channel_ids": [
+        "UCH6vXjt-BA7QHl0KnfL-7RQ"
+      ],
+      "evidence": "https://www.youtube.com/@SimonsCat",
+      "official_site": "https://www.simonscat.com/",
+      "exclude_title_terms": [
+        "draw",
+        "origins story",
+        "meet the",
+        "q&a",
+        "simon talks",
+        "story of simon",
+        "shop"
+      ],
+      "language_group": "silent"
+    },
+    {
+      "key": "chip-dale-park-life",
+      "name_en": "Chip 'n' Dale: Park Life",
+      "name_he": "צ'יפ ודייל: החיים בפארק",
+      "age": "4+",
+      "country": "FR/US",
+      "wiki": "Chip 'n' Dale: Park Life",
+      "aliases": [
+        "park life"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "require_reviewed_playlist": true,
+      "language_group": "silent"
+    },
+    {
+      "key": "tom-jerry",
+      "name_en": "Tom and Jerry",
+      "name_he": "טום וג'רי",
+      "age": "5+",
+      "country": "US",
+      "wiki": "Tom and Jerry",
+      "aliases": [
+        "tom and jerry",
+        "tom & jerry"
+      ],
+      "channel_ids": [
+        "UCU0rIMU3k_AsVA8d6N1B03w"
+      ],
+      "handles": [
+        "@warnerbrosclassics",
+        "@wbkids"
+      ],
+      "require_reviewed_playlist": false,
+      "language_group": "silent",
+      "reviewed_channel_ids": [
+        "UCU0rIMU3k_AsVA8d6N1B03w"
+      ],
+      "reviewed_handles": [
+        "@warnerbrosclassics",
+        "@wbkids"
+      ],
+      "evidence": "https://www.youtube.com/channel/UCU0rIMU3k_AsVA8d6N1B03w",
+      "mixed_publisher": true,
+      "required_title_terms": [
+        "tom and jerry",
+        "tom & jerry",
+        "tom jerry"
+      ],
+      "playlist_title_terms": [
+        "tom and jerry",
+        "tom & jerry"
+      ],
+      "exclude_title_terms": [
+        "scooby",
+        "looney tunes",
+        "bugs bunny"
+      ]
+    },
+    {
+      "key": "pink-panther",
+      "name_en": "The Pink Panther",
+      "name_he": "הפנתר הוורוד",
+      "age": "5+",
+      "country": "US",
+      "wiki": "The Pink Panther (cartoon character)",
+      "aliases": [
+        "pink panther"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent"
+    },
+    {
+      "key": "road-runner",
+      "name_en": "Looney Tunes – Road Runner",
+      "name_he": "רואד ראנר",
+      "age": "5+",
+      "country": "US",
+      "wiki": "Wile E. Coyote and the Road Runner",
+      "aliases": [
+        "road runner",
+        "wile e. coyote"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "require_reviewed_playlist": true,
+      "language_group": "silent"
+    },
+    {
+      "key": "mr-bean-animated",
+      "name_en": "Mr. Bean: The Animated Series",
+      "name_he": "מיסטר בין המצויר",
+      "age": "5+",
+      "country": "GB",
+      "wiki": "Mr. Bean (animated TV series)",
+      "aliases": [
+        "mr bean animated",
+        "mr. bean animated",
+        "mr bean cartoon"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@mrbean"
+      ],
+      "language_group": "silent",
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@mrbean"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=XUSpZ9IKdFg",
+      "mixed_publisher": true,
+      "required_title_terms": [
+        "mr bean animated",
+        "mr bean cartoon",
+        "animated bean",
+        "mr. bean animated",
+        "mr. bean cartoon"
+      ],
+      "playlist_title_terms": [
+        "mr bean animated",
+        "mr bean cartoon",
+        "animated bean"
+      ],
+      "exclude_title_terms": [
+        "live action",
+        "rowan atkinson",
+        "mr bean movie",
+        "mr bean holiday"
+      ]
+    },
+    {
+      "key": "nu-pogodi",
+      "name_en": "Nu, Pogodi!",
+      "name_he": "נו, פוגודי!",
+      "age": "4+",
+      "country": "SU",
+      "wiki": "Nu, pogodi!",
+      "aliases": [
+        "nu pogodi",
+        "ну, погоди!",
+        "ну погоди"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "require_reviewed_playlist": true,
+      "language_group": "silent"
+    },
+    {
+      "key": "gon",
+      "name_en": "Gon",
+      "name_he": "גון",
+      "age": "5+",
+      "country": "JP",
+      "wiki": "Gon (TV series)",
+      "aliases": [
+        "gon",
+        "ゴン"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "require_reviewed_playlist": true,
+      "language_group": "silent"
+    }
+  ],
+  "additional_candidates": [
+    {
+      "key": "oddbods",
+      "name_en": "Oddbods",
+      "name_he": "אודבודס",
+      "wiki": "Oddbods",
+      "age": "",
+      "aliases": [
+        "Oddbods",
+        "אודבודס"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@oddbods"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@oddbods"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=571N8ypx9rE",
+      "exclude_title_terms": [
+        "minibods",
+        "baby oddbods",
+        "busybodies",
+        "blippi",
+        "voiceover",
+        "narrated"
+      ]
+    },
+    {
+      "key": "om-nom-stories",
+      "name_en": "Om Nom Stories",
+      "name_he": "אום נום",
+      "wiki": "Om Nom Stories",
+      "age": "",
+      "aliases": [
+        "Om Nom Stories",
+        "אום נום"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@omnom"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@omnom"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=I6QAyUCYnFM",
+      "exclude_title_terms": [
+        "learn with om nom",
+        "learn english",
+        "learn hindi",
+        "learn arabic",
+        "gameplay",
+        "voiceover"
+      ]
+    },
+    {
+      "key": "mio-mao",
+      "name_en": "Mio Mao",
+      "name_he": "מיו מאו",
+      "wiki": "Mio Mao",
+      "age": "",
+      "aliases": [
+        "Mio Mao",
+        "מיו מאו"
+      ],
+      "channel_ids": [
+        "UCzDYp1KOlOqCY9oW5DP1SIQ"
+      ],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UCzDYp1KOlOqCY9oW5DP1SIQ"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UCzDYp1KOlOqCY9oW5DP1SIQ",
+      "exclude_title_terms": [
+        "best moments",
+        "best of",
+        "help mio mao",
+        "dance",
+        "shop"
+      ]
+    },
+    {
+      "key": "oscars-oasis",
+      "name_en": "Oscar's Oasis",
+      "name_he": "אוסקר במדבר",
+      "wiki": "Oscar's Oasis",
+      "age": "",
+      "aliases": [
+        "Oscar's Oasis",
+        "אוסקר במדבר"
+      ],
+      "channel_ids": [
+        "UCX9oTVxKUKkV28fgtdqT4dw"
+      ],
+      "handles": [
+        "@OscarsOasisOfficial"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 240,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UCX9oTVxKUKkV28fgtdqT4dw"
+      ],
+      "reviewed_handles": [
+        "@OscarsOasisOfficial"
+      ],
+      "evidence": "https://vidiq.com/youtube-stats/channel/@oscarsoasisofficial/",
+      "exclude_title_terms": [
+        "best moments",
+        "clip",
+        "sneak peek"
+      ]
+    },
+    {
+      "key": "jungle-beat",
+      "name_en": "Jungle Beat",
+      "name_he": "ג׳אנגל ביט",
+      "wiki": "Jungle Beat (TV series)",
+      "age": "",
+      "aliases": [
+        "Jungle Beat",
+        "ג׳אנגל ביט"
+      ],
+      "channel_ids": [
+        "UChUHOEe7zgYmrv7a_LlpNng"
+      ],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "official_site": "https://www.junglebeat.tv/",
+      "evidence": "https://www.junglebeat.tv/watch",
+      "exclude_title_terms": [
+        "the movie",
+        "movie 2",
+        "the past",
+        "movie trailer",
+        "fneep",
+        "voiceover",
+        "narrated"
+      ],
+      "reviewed_channel_ids": [
+        "UChUHOEe7zgYmrv7a_LlpNng"
+      ]
+    },
+    {
+      "key": "sunny-bunnies",
+      "name_en": "Sunny Bunnies",
+      "name_he": "סאני באניז",
+      "wiki": "Sunny Bunnies",
+      "age": "3+",
+      "aliases": [
+        "Sunny Bunnies",
+        "סאני באניז"
+      ],
+      "channel_ids": [
+        "UCHyeWVPbdJNWNxdlsKl3IYA"
+      ],
+      "handles": [
+        "@SunnyBunnies"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "official_site": "https://sunnybunnies.tv/",
+      "evidence": "https://en.wikipedia.org/wiki/Sunny_Bunnies#External_links",
+      "exclude_title_terms": [
+        "learn english",
+        "voiceover",
+        "narrated",
+        "sing along"
+      ],
+      "reviewed_channel_ids": [
+        "UCHyeWVPbdJNWNxdlsKl3IYA"
+      ]
+    },
+    {
+      "key": "animanimals",
+      "name_en": "Animanimals",
+      "name_he": "אנימלס",
+      "wiki": "Animanimals",
+      "age": "4–8",
+      "aliases": [
+        "Animanimals",
+        "אנימלס"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "official_site": "https://filmbilder.de/animanimals/",
+      "evidence": "https://filmbilder.de/animanimals/",
+      "required_title_terms": [
+        "Animanimals"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "Animanimals"
+      ],
+      "playlist_ids": [
+        "PLRERRyVDa16P34C-ffyoOm0C28ts-O-Ph"
+      ],
+      "reviewed_playlist_ids": [
+        "PLRERRyVDa16P34C-ffyoOm0C28ts-O-Ph"
+      ],
+      "require_reviewed_playlist": true
+    },
+    {
+      "key": "angry-birds-toons",
+      "name_en": "Angry Birds Toons",
+      "name_he": "אנגרי בירדס טונס",
+      "wiki": "Angry Birds Toons",
+      "age": "",
+      "aliases": [
+        "Angry Birds Toons",
+        "אנגרי בירדס טונס"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@AngryBirds"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@AngryBirds"
+      ],
+      "official_site": "https://www.angrybirds.com/watch/",
+      "evidence": "https://www.rovio.com/articles/the-angry-birds-youtube-channel-reaches-10-million-subscribers/",
+      "required_title_terms": [
+        "Angry Birds Toons"
+      ],
+      "exclude_title_terms": [
+        "movie",
+        "gameplay",
+        "slingshot",
+        "blues",
+        "stella"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "Angry Birds Toons"
+      ]
+    },
+    {
+      "key": "angry-birds-blues",
+      "name_en": "Angry Birds Blues",
+      "name_he": "אנגרי בירדס בלוז",
+      "wiki": "Angry Birds Blues",
+      "age": "",
+      "aliases": [
+        "Angry Birds Blues",
+        "אנגרי בירדס בלוז"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@AngryBirds"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@AngryBirds"
+      ],
+      "official_site": "https://www.angrybirds.com/watch/",
+      "evidence": "https://www.rovio.com/articles/the-angry-birds-youtube-channel-reaches-10-million-subscribers/",
+      "required_title_terms": [
+        "Angry Birds Blues"
+      ],
+      "exclude_title_terms": [
+        "movie",
+        "gameplay"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "Angry Birds Blues"
+      ]
+    },
+    {
+      "key": "angry-birds-stella",
+      "name_en": "Angry Birds Stella",
+      "name_he": "אנגרי בירדס סטלה",
+      "wiki": "Angry Birds Stella (TV series)",
+      "age": "",
+      "aliases": [
+        "Angry Birds Stella",
+        "אנגרי בירדס סטלה"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@AngryBirds"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@AngryBirds"
+      ],
+      "official_site": "https://www.angrybirds.com/watch/",
+      "evidence": "https://www.angrybirds.com/watch/",
+      "required_title_terms": [
+        "Angry Birds Stella"
+      ],
+      "exclude_title_terms": [
+        "movie",
+        "gameplay"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "Angry Birds Stella"
+      ]
+    },
+    {
+      "key": "piggy-tales",
+      "name_en": "Piggy Tales",
+      "name_he": "סיפורי החזירונים",
+      "wiki": "Piggy Tales",
+      "age": "",
+      "aliases": [
+        "Piggy Tales",
+        "סיפורי החזירונים"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@AngryBirds"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@AngryBirds"
+      ],
+      "official_site": "https://www.angrybirds.com/watch/",
+      "evidence": "https://www.rovio.com/articles/the-angry-birds-youtube-channel-reaches-10-million-subscribers/",
+      "required_title_terms": [
+        "Piggy Tales"
+      ],
+      "exclude_title_terms": [
+        "movie",
+        "gameplay"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "Piggy Tales"
+      ]
+    },
+    {
+      "key": "pencilmation",
+      "name_en": "Pencilmation",
+      "name_he": "פנסילמיישן",
+      "wiki": "Pencilmation",
+      "age": "",
+      "aliases": [
+        "Pencilmation",
+        "פנסילמיישן"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@pencilmation"
+      ],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@pencilmation"
+      ],
+      "evidence": "https://gridvids.com/pencilmation",
+      "required_title_terms": [
+        "pencilmation",
+        "pencilmate"
+      ],
+      "exclude_title_terms": [
+        "voiceover",
+        "narrated",
+        "gameplay"
+      ]
+    },
+    {
+      "key": "nuni",
+      "name_en": "NuNi",
+      "name_he": "נוני",
+      "wiki": "NuNi",
+      "age": "",
+      "aliases": [
+        "NuNi",
+        "נוני"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "official_site": "https://www.twist3d.tv/",
+      "evidence": "https://www.twist3d.tv/",
+      "exclude_title_terms": [
+        "learning english",
+        "voiceover",
+        "narrated"
+      ],
+      "require_reviewed_playlist": true
+    },
+    {
+      "key": "bernard",
+      "name_en": "Bernard",
+      "name_he": "ברנרד",
+      "wiki": "Bernard (TV series)",
+      "age": "",
+      "aliases": [
+        "Bernard",
+        "ברנרד"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "canimals",
+      "name_en": "Canimals",
+      "name_he": "קנימלס",
+      "wiki": "Canimals",
+      "age": "",
+      "aliases": [
+        "Canimals",
+        "קנימלס"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "astro-lology",
+      "name_en": "AstroLOLogy",
+      "name_he": "אסטרולולוגיה",
+      "wiki": "AstroLOLogy",
+      "age": "",
+      "aliases": [
+        "AstroLOLogy",
+        "אסטרולולוגיה"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "baby-lemmings",
+      "name_en": "Baby Lemmings",
+      "name_he": "בייבי למינגס",
+      "wiki": "Baby Lemmings",
+      "age": "",
+      "aliases": [
+        "Baby Lemmings",
+        "בייבי למינגס"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "figaro-pho",
+      "name_en": "The Adventures of Figaro Pho",
+      "name_he": "פיגארו פו",
+      "wiki": "The Adventures of Figaro Pho",
+      "age": "",
+      "aliases": [
+        "The Adventures of Figaro Pho",
+        "פיגארו פו"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "chaplin-co",
+      "name_en": "Chaplin & Co",
+      "name_he": "צ׳פלין וחברים",
+      "wiki": "Chaplin & Co",
+      "age": "",
+      "aliases": [
+        "Chaplin & Co",
+        "צ׳פלין וחברים"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "happos-family",
+      "name_en": "The Happos Family",
+      "name_he": "משפחת האפוס",
+      "wiki": "The Happos Family",
+      "age": "",
+      "aliases": [
+        "The Happos Family",
+        "משפחת האפוס"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "harry-bunnie",
+      "name_en": "Harry & Bunnie",
+      "name_he": "הארי ובאני",
+      "wiki": "Harry & Bunnie",
+      "age": "",
+      "aliases": [
+        "Harry & Bunnie",
+        "הארי ובאני"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "hopla",
+      "name_en": "Hopla",
+      "name_he": "הופלה",
+      "wiki": "Hopla",
+      "age": "",
+      "aliases": [
+        "Hopla",
+        "הופלה"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "monica-toy",
+      "name_en": "Monica Toy",
+      "name_he": "מוניקה טוי",
+      "wiki": "Monica Toy",
+      "age": "",
+      "aliases": [
+        "Monica Toy",
+        "מוניקה טוי"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "monk-little-dog",
+      "name_en": "Monk Little Dog",
+      "name_he": "מונק הכלבלב",
+      "wiki": "Monk Little Dog",
+      "age": "",
+      "aliases": [
+        "Monk Little Dog",
+        "מונק הכלבלב"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "oggy-oggy",
+      "name_en": "Oggy Oggy",
+      "name_he": "אוגי אוגי",
+      "wiki": "Oggy Oggy",
+      "age": "",
+      "aliases": [
+        "Oggy Oggy",
+        "אוגי אוגי"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "oggy-next-generation",
+      "name_en": "Oggy and the Cockroaches: Next Generation",
+      "name_he": "אוגי והמקקים: הדור הבא",
+      "wiki": "Oggy and the Cockroaches: Next Generation",
+      "age": "",
+      "aliases": [
+        "Oggy and the Cockroaches: Next Generation",
+        "אוגי והמקקים: הדור הבא"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "the-owl",
+      "name_en": "The Owl",
+      "name_he": "הינשוף",
+      "wiki": "The Owl (TV series)",
+      "age": "",
+      "aliases": [
+        "The Owl",
+        "הינשוף"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "rabbids-invasion",
+      "name_en": "Rabbids Invasion",
+      "name_he": "ראבידס",
+      "wiki": "Rabbids Invasion",
+      "age": "",
+      "aliases": [
+        "Rabbids Invasion",
+        "ראבידס"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "qumi-qumi",
+      "name_en": "Qumi-Qumi",
+      "name_he": "קומי קומי",
+      "wiki": "Qumi-Qumi",
+      "age": "",
+      "aliases": [
+        "Qumi-Qumi",
+        "קומי קומי"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "mighty-little-bheem",
+      "name_en": "Mighty Little Bheem",
+      "name_he": "בים הקטן",
+      "wiki": "Mighty Little Bheem",
+      "age": "",
+      "aliases": [
+        "Mighty Little Bheem",
+        "בים הקטן"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "zombiedumb",
+      "name_en": "Zombiedumb",
+      "name_he": "זומבידאמב",
+      "wiki": "Zombiedumb",
+      "age": "",
+      "aliases": [
+        "Zombiedumb",
+        "זומבידאמב"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "dipdap",
+      "name_en": "Dipdap",
+      "name_he": "דיפ דאפ",
+      "wiki": "Dipdap",
+      "age": "",
+      "aliases": [
+        "Dipdap",
+        "דיפ דאפ"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "pingu-city",
+      "name_en": "Pingu in the City",
+      "name_he": "פינגו בעיר",
+      "wiki": "Pingu in the City",
+      "age": "",
+      "aliases": [
+        "Pingu in the City",
+        "פינגו בעיר"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "yoko-jakamoko",
+      "name_en": "Yoko! Jakamoko! Toto!",
+      "name_he": "יוקו ג׳קמוקו טוטו",
+      "wiki": "Yoko! Jakamoko! Toto!",
+      "age": "",
+      "aliases": [
+        "Yoko! Jakamoko! Toto!",
+        "יוקו ג׳קמוקו טוטו"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    },
+    {
+      "key": "tik-tak-tail",
+      "name_en": "Tik Tak Tail",
+      "name_he": "טיק טק טייל",
+      "wiki": "Tik Tak Tail",
+      "age": "",
+      "aliases": [
+        "Tik Tak Tail",
+        "טיק טק טייל"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "silent",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "review_pending": true
+    }
+  ],
+  "reviewed_discovery": {},
+  "blocked_video_ids": [],
+  "hebrew_series": [
+    {
+      "key": "he-tutitu",
+      "name_en": "TuTiTu Hebrew",
+      "name_he": "טוטיטו",
+      "wiki": "TuTiTu Hebrew",
+      "age": "1–3",
+      "aliases": [
+        "TuTiTu Hebrew",
+        "טוטיטו"
+      ],
+      "channel_ids": [
+        "UCdRrIH4BGFjGLYrFYFG8Icg"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UCdRrIH4BGFjGLYrFYFG8Icg"
+      ],
+      "reviewed_handles": [],
+      "official_site": "https://www.twist3d.tv/",
+      "evidence": "https://www.youtube.com/channel/UCdRrIH4BGFjGLYrFYFG8Icg",
+      "exclude_title_terms": [
+        "לומדים אנגלית",
+        "לימוד אנגלית",
+        "באנגלית",
+        "learn english",
+        "learning english",
+        "nuni",
+        "english alphabet",
+        "ABC learning"
+      ]
+    },
+    {
+      "key": "he-masha",
+      "name_en": "Masha and the Bear Hebrew",
+      "name_he": "מאשה והדוב",
+      "wiki": "Masha and the Bear Hebrew",
+      "age": "",
+      "aliases": [
+        "Masha and the Bear Hebrew",
+        "מאשה והדוב"
+      ],
+      "channel_ids": [
+        "UChz3rrfGmABBmptSPtJ5GYw"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UChz3rrfGmABBmptSPtJ5GYw"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UChz3rrfGmABBmptSPtJ5GYw"
+    },
+    {
+      "key": "he-cocomelon",
+      "name_en": "CoComelon Hebrew",
+      "name_he": "קוקומלון",
+      "wiki": "CoComelon Hebrew",
+      "age": "",
+      "aliases": [
+        "CoComelon Hebrew",
+        "קוקומלון"
+      ],
+      "channel_ids": [
+        "UCwc1D6j9gdceytt0d43QPFA"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UCwc1D6j9gdceytt0d43QPFA"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UCwc1D6j9gdceytt0d43QPFA"
+    },
+    {
+      "key": "he-blippi",
+      "name_en": "Blippi Hebrew",
+      "name_he": "בליפי",
+      "wiki": "Blippi Hebrew",
+      "age": "2–7",
+      "aliases": [
+        "Blippi Hebrew",
+        "בליפי"
+      ],
+      "channel_ids": [
+        "UCLIP1WA7zUC6367vxv6F6hw"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UCLIP1WA7zUC6367vxv6F6hw"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UCLIP1WA7zUC6367vxv6F6hw"
+    },
+    {
+      "key": "he-teletubbies",
+      "name_en": "Teletubbies Hebrew",
+      "name_he": "טלטאביז",
+      "wiki": "Teletubbies Hebrew",
+      "age": "1–4",
+      "aliases": [
+        "Teletubbies Hebrew",
+        "טלטאביז"
+      ],
+      "channel_ids": [
+        "UCceEp8xA4SUJy21J6MzyT9w"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1800,
+      "reviewed_channel_ids": [
+        "UCceEp8xA4SUJy21J6MzyT9w"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UCceEp8xA4SUJy21J6MzyT9w",
+      "exclude_title_terms": [
+        "tiddlytubbies"
+      ]
+    },
+    {
+      "key": "he-cry-babies",
+      "name_en": "Cry Babies Hebrew",
+      "name_he": "קריי בייביז",
+      "wiki": "Cry Babies Hebrew",
+      "age": "",
+      "aliases": [
+        "Cry Babies Hebrew",
+        "קריי בייביז"
+      ],
+      "channel_ids": [
+        "UClvMVI07XbYgchWjbB05ymg"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UClvMVI07XbYgchWjbB05ymg"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UClvMVI07XbYgchWjbB05ymg",
+      "exclude_title_terms": [
+        "vip pets",
+        "bff",
+        "molang",
+        "unboxing"
+      ]
+    },
+    {
+      "key": "he-moonbug",
+      "name_en": "Moonbug Kids Hebrew",
+      "name_he": "מונבאג ילדים",
+      "wiki": "Moonbug Kids Hebrew",
+      "age": "",
+      "aliases": [
+        "Moonbug Kids Hebrew",
+        "מונבאג ילדים"
+      ],
+      "channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UCV71ML48Ni-IhtJNCM80ZXA"
+    },
+    {
+      "key": "he-disney-junior",
+      "name_en": "Disney Junior Israel",
+      "name_he": "דיסני ג׳וניור",
+      "wiki": "Disney Junior Israel",
+      "age": "2–7",
+      "aliases": [
+        "Disney Junior Israel",
+        "דיסני ג׳וניור"
+      ],
+      "channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "handles": [
+        "@DisneyJuniorIsrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 180,
+      "compilation_threshold_sec": 1200,
+      "official_site": "https://www.disney.co.il/",
+      "evidence": "https://www.youtube.com/channel/UC2FtQO6HiTYejqkbqrowGSw",
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "אוסף קצרים",
+        "קצרים",
+        "קליפ",
+        "הכירו את",
+        "טריילר"
+      ],
+      "reviewed_channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "reviewed_handles": [
+        "@DisneyJuniorIsrael"
+      ],
+      "prefer_full_episodes": true
+    },
+    {
+      "key": "he-babytv",
+      "name_en": "BabyTV Israel",
+      "name_he": "ערוץ בייבי",
+      "wiki": "BabyTV Israel",
+      "age": "0–3",
+      "aliases": [
+        "BabyTV Israel",
+        "ערוץ בייבי"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@BabyTVIsrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@BabyTVIsrael"
+      ],
+      "evidence": "https://trari.com/il/c/babytvisrael/"
+    },
+    {
+      "key": "he-nick-jr",
+      "name_en": "Nick Jr Israel",
+      "name_he": "ניק ג׳וניור",
+      "wiki": "Nick Jr Israel",
+      "age": "",
+      "aliases": [
+        "Nick Jr Israel",
+        "ניק ג׳וניור"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@nickjrisrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 180,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@nickjrisrael"
+      ],
+      "evidence": "https://vidiq.com/youtube-stats/channel/@nickjrisrael/about/",
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב"
+      ]
+    },
+    {
+      "key": "he-hop",
+      "name_en": "Hop Channel",
+      "name_he": "ערוץ הופ!",
+      "wiki": "Hop Channel",
+      "age": "",
+      "aliases": [
+        "Hop Channel",
+        "ערוץ הופ!"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@hopchannel"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@hopchannel"
+      ],
+      "evidence": "https://trari.com/il/c/hopchannel/"
+    },
+    {
+      "key": "he-kan-kids",
+      "name_en": "Kan Kids",
+      "name_he": "כאן חינוכית",
+      "wiki": "Kan Kids",
+      "age": "",
+      "aliases": [
+        "Kan Kids",
+        "כאן חינוכית"
+      ],
+      "channel_ids": [
+        "UC_fUfLFo31WTFZPxgr1EcLA"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "reviewed_channel_ids": [
+        "UC_fUfLFo31WTFZPxgr1EcLA"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UC_fUfLFo31WTFZPxgr1EcLA",
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק"
+      ],
+      "prefer_full_episodes": true
+    },
+    {
+      "key": "he-luli",
+      "name_en": "Luli Channel",
+      "name_he": "ערוץ לולי",
+      "wiki": "Luli Channel",
+      "age": "",
+      "aliases": [
+        "Luli Channel",
+        "ערוץ לולי"
+      ],
+      "channel_ids": [],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 61,
+      "compilation_threshold_sec": 1200,
+      "official_site": "https://www.hop.co.il/",
+      "evidence": "https://www.youtube.com/watch?v=6y_ejGenZRY",
+      "usernames": [
+        "lulitv1"
+      ],
+      "reviewed_usernames": [
+        "lulitv1"
+      ]
+    },
+    {
+      "key": "he-nickelodeon",
+      "name_en": "Nickelodeon Israel",
+      "name_he": "ניקלודיאון",
+      "wiki": "Nickelodeon Israel",
+      "age": "",
+      "aliases": [
+        "Nickelodeon Israel",
+        "ניקלודיאון"
+      ],
+      "channel_ids": [
+        "UCmzJy_P0nbVj2oPTpoYrdww"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "reviewed_channel_ids": [
+        "UCmzJy_P0nbVj2oPTpoYrdww"
+      ],
+      "reviewed_handles": [],
+      "evidence": "https://www.youtube.com/channel/UCmzJy_P0nbVj2oPTpoYrdww",
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק"
+      ],
+      "prefer_full_episodes": true
+    },
+    {
+      "key": "he-bluey",
+      "name_en": "Bluey Hebrew",
+      "name_he": "בלואי",
+      "wiki": "Bluey Hebrew",
+      "age": "",
+      "aliases": [
+        "Bluey Hebrew",
+        "בלואי"
+      ],
+      "channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "handles": [
+        "@DisneyJuniorIsrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "official_site": "https://www.disney.co.il/",
+      "evidence": "https://www.youtube.com/channel/UC2FtQO6HiTYejqkbqrowGSw",
+      "required_title_terms": [
+        "בלואי",
+        "bluey"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip",
+        "אוסף קצרים",
+        "קצרים",
+        "הכירו את"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "בלואי",
+        "bluey"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "reviewed_handles": [
+        "@DisneyJuniorIsrael"
+      ]
+    },
+    {
+      "key": "he-paw-patrol",
+      "name_en": "PAW Patrol Hebrew",
+      "name_he": "מפרץ ההרפתקאות",
+      "wiki": "PAW Patrol Hebrew",
+      "age": "",
+      "aliases": [
+        "PAW Patrol Hebrew",
+        "מפרץ ההרפתקאות"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@nickjrisrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://vidiq.com/youtube-stats/channel/@nickjrisrael/about/",
+      "required_title_terms": [
+        "מפרץ ההרפתקאות",
+        "paw patrol"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "מפרץ ההרפתקאות",
+        "paw patrol"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@nickjrisrael"
+      ]
+    },
+    {
+      "key": "he-dora",
+      "name_en": "Dora Hebrew",
+      "name_he": "דורה",
+      "wiki": "Dora Hebrew",
+      "age": "",
+      "aliases": [
+        "Dora Hebrew",
+        "דורה"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@nickjrisrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://vidiq.com/youtube-stats/channel/@nickjrisrael/about/",
+      "required_title_terms": [
+        "דורה",
+        "dora"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "דורה",
+        "dora"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@nickjrisrael"
+      ]
+    },
+    {
+      "key": "he-peppa",
+      "name_en": "Peppa Pig Hebrew",
+      "name_he": "פפה",
+      "wiki": "Peppa Pig Hebrew",
+      "age": "",
+      "aliases": [
+        "Peppa Pig Hebrew",
+        "פפה"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@nickjrisrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 240,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://vidiq.com/youtube-stats/channel/@nickjrisrael/about/",
+      "required_title_terms": [
+        "פפה",
+        "peppa"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "פפה",
+        "peppa"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@nickjrisrael"
+      ]
+    },
+    {
+      "key": "he-fireman-sam",
+      "name_en": "Fireman Sam Hebrew",
+      "name_he": "סמי הכבאי",
+      "wiki": "Fireman Sam Hebrew",
+      "age": "",
+      "aliases": [
+        "Fireman Sam Hebrew",
+        "סמי הכבאי"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@hopchannel"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://trari.com/il/c/hopchannel/",
+      "required_title_terms": [
+        "סמי הכבאי",
+        "fireman sam"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "סמי הכבאי",
+        "fireman sam"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@hopchannel"
+      ]
+    },
+    {
+      "key": "he-super-wings",
+      "name_en": "Super Wings Hebrew",
+      "name_he": "מטוסי על",
+      "wiki": "Super Wings Hebrew",
+      "age": "",
+      "aliases": [
+        "Super Wings Hebrew",
+        "מטוסי על"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@hopchannel"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://trari.com/il/c/hopchannel/",
+      "required_title_terms": [
+        "מטוסי על",
+        "super wings"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "מטוסי על",
+        "super wings"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@hopchannel"
+      ]
+    },
+    {
+      "key": "he-peter-rabbit",
+      "name_en": "Peter Rabbit Hebrew",
+      "name_he": "פיטר הארנב",
+      "wiki": "Peter Rabbit Hebrew",
+      "age": "",
+      "aliases": [
+        "Peter Rabbit Hebrew",
+        "פיטר הארנב"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@hopchannel"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://trari.com/il/c/hopchannel/",
+      "required_title_terms": [
+        "פיטר הארנב",
+        "peter rabbit"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "פיטר הארנב",
+        "peter rabbit"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@hopchannel"
+      ]
+    },
+    {
+      "key": "he-simon",
+      "name_en": "Simon Hebrew",
+      "name_he": "סיימון",
+      "wiki": "Simon Hebrew",
+      "age": "",
+      "aliases": [
+        "Simon Hebrew",
+        "סיימון"
+      ],
+      "channel_ids": [],
+      "handles": [
+        "@hopchannel"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 240,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://trari.com/il/c/hopchannel/",
+      "required_title_terms": [
+        "סיימון",
+        "simon"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "סיימון",
+        "simon"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [],
+      "reviewed_handles": [
+        "@hopchannel"
+      ]
+    },
+    {
+      "key": "he-mickey",
+      "name_en": "Mickey Mouse Hebrew",
+      "name_he": "מיקי מאוס",
+      "wiki": "Mickey Mouse Hebrew",
+      "age": "",
+      "aliases": [
+        "Mickey Mouse Hebrew",
+        "מיקי מאוס"
+      ],
+      "channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "handles": [
+        "@DisneyJuniorIsrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "official_site": "https://www.disney.co.il/",
+      "evidence": "https://www.youtube.com/channel/UC2FtQO6HiTYejqkbqrowGSw",
+      "required_title_terms": [
+        "מיקי מאוס",
+        "מיקי",
+        "mickey mouse"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip",
+        "אוסף קצרים",
+        "קצרים",
+        "הכירו את"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "מיקי מאוס",
+        "מיקי",
+        "mickey mouse"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "reviewed_handles": [
+        "@DisneyJuniorIsrael"
+      ]
+    },
+    {
+      "key": "he-spidey",
+      "name_en": "Spidey and His Amazing Friends Hebrew",
+      "name_he": "ספיידי וחבריו",
+      "wiki": "Spidey and His Amazing Friends Hebrew",
+      "age": "",
+      "aliases": [
+        "Spidey and His Amazing Friends Hebrew",
+        "ספיידי וחבריו"
+      ],
+      "channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "handles": [
+        "@DisneyJuniorIsrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "official_site": "https://www.disney.co.il/",
+      "evidence": "https://www.youtube.com/channel/UC2FtQO6HiTYejqkbqrowGSw",
+      "required_title_terms": [
+        "ספיידי",
+        "spidey"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip",
+        "אוסף קצרים",
+        "קצרים",
+        "הכירו את"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "ספיידי",
+        "spidey"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "reviewed_handles": [
+        "@DisneyJuniorIsrael"
+      ]
+    },
+    {
+      "key": "he-pj-masks",
+      "name_en": "PJ Masks Hebrew",
+      "name_he": "כוח פיג׳יי",
+      "wiki": "PJ Masks Hebrew",
+      "age": "",
+      "aliases": [
+        "PJ Masks Hebrew",
+        "כוח פיג׳יי"
+      ],
+      "channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "handles": [
+        "@DisneyJuniorIsrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "official_site": "https://www.disney.co.il/",
+      "evidence": "https://www.youtube.com/channel/UC2FtQO6HiTYejqkbqrowGSw",
+      "required_title_terms": [
+        "כוח פיג",
+        "כח פיג",
+        "pj masks"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip",
+        "אוסף קצרים",
+        "קצרים",
+        "הכירו את"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "כוח פיג",
+        "כח פיג",
+        "pj masks"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "reviewed_handles": [
+        "@DisneyJuniorIsrael"
+      ]
+    },
+    {
+      "key": "he-sofia",
+      "name_en": "Sofia the First Hebrew",
+      "name_he": "הנסיכה סופיה",
+      "wiki": "Sofia the First Hebrew",
+      "age": "",
+      "aliases": [
+        "Sofia the First Hebrew",
+        "הנסיכה סופיה"
+      ],
+      "channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "handles": [
+        "@DisneyJuniorIsrael"
+      ],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "official_site": "https://www.disney.co.il/",
+      "evidence": "https://www.youtube.com/channel/UC2FtQO6HiTYejqkbqrowGSw",
+      "required_title_terms": [
+        "הנסיכה סופיה",
+        "sofia the first"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip",
+        "אוסף קצרים",
+        "קצרים",
+        "הכירו את"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "הנסיכה סופיה",
+        "sofia the first"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UC2FtQO6HiTYejqkbqrowGSw"
+      ],
+      "reviewed_handles": [
+        "@DisneyJuniorIsrael"
+      ]
+    },
+    {
+      "key": "he-vip-pets",
+      "name_en": "VIP Pets Hebrew",
+      "name_he": "וי איי פי פטס",
+      "wiki": "VIP Pets Hebrew",
+      "age": "",
+      "aliases": [
+        "VIP Pets Hebrew",
+        "וי איי פי פטס"
+      ],
+      "channel_ids": [
+        "UClvMVI07XbYgchWjbB05ymg"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 240,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UClvMVI07XbYgchWjbB05ymg",
+      "required_title_terms": [
+        "vip pets",
+        "וי אי פי פטס",
+        "וי.אי.פי פטס"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "vip pets",
+        "וי אי פי פטס",
+        "וי.אי.פי פטס"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UClvMVI07XbYgchWjbB05ymg"
+      ],
+      "reviewed_handles": []
+    },
+    {
+      "key": "he-bff",
+      "name_en": "BFF Hebrew",
+      "name_he": "בי אף אף",
+      "wiki": "BFF Hebrew",
+      "age": "",
+      "aliases": [
+        "BFF Hebrew",
+        "בי אף אף"
+      ],
+      "channel_ids": [
+        "UClvMVI07XbYgchWjbB05ymg"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 240,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UClvMVI07XbYgchWjbB05ymg",
+      "required_title_terms": [
+        "bff",
+        "בי אף אף"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "bff",
+        "בי אף אף"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UClvMVI07XbYgchWjbB05ymg"
+      ],
+      "reviewed_handles": []
+    },
+    {
+      "key": "he-blippi-wonders",
+      "name_en": "Blippi Wonders Hebrew",
+      "name_he": "פלאי בליפי",
+      "wiki": "Blippi Wonders Hebrew",
+      "age": "",
+      "aliases": [
+        "Blippi Wonders Hebrew",
+        "פלאי בליפי"
+      ],
+      "channel_ids": [
+        "UCLIP1WA7zUC6367vxv6F6hw",
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 120,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UCLIP1WA7zUC6367vxv6F6hw",
+      "required_title_terms": [
+        "blippi wonders",
+        "פלאי בליפי",
+        "פליאות של בליפי"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "blippi wonders",
+        "פלאי בליפי",
+        "פליאות של בליפי"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UCLIP1WA7zUC6367vxv6F6hw",
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "reviewed_handles": []
+    },
+    {
+      "key": "he-arpo",
+      "name_en": "ARPO Hebrew",
+      "name_he": "ארפו הרובוט",
+      "wiki": "ARPO Hebrew",
+      "age": "",
+      "aliases": [
+        "ARPO Hebrew",
+        "ארפו הרובוט"
+      ],
+      "channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 180,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UCV71ML48Ni-IhtJNCM80ZXA",
+      "required_title_terms": [
+        "arpo",
+        "ארפו"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "arpo",
+        "ארפו"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "reviewed_handles": []
+    },
+    {
+      "key": "he-minibods",
+      "name_en": "Minibods Hebrew",
+      "name_he": "מיניבודס",
+      "wiki": "Minibods Hebrew",
+      "age": "",
+      "aliases": [
+        "Minibods Hebrew",
+        "מיניבודס"
+      ],
+      "channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 120,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UCV71ML48Ni-IhtJNCM80ZXA",
+      "required_title_terms": [
+        "minibods",
+        "מיניבודס"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "minibods",
+        "מיניבודס"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "reviewed_handles": []
+    },
+    {
+      "key": "he-antiks",
+      "name_en": "Antiks Hebrew",
+      "name_he": "אנטיקס",
+      "wiki": "Antiks Hebrew",
+      "age": "",
+      "aliases": [
+        "Antiks Hebrew",
+        "אנטיקס"
+      ],
+      "channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 120,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UCV71ML48Ni-IhtJNCM80ZXA",
+      "required_title_terms": [
+        "antiks",
+        "אנטיקס"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "antiks",
+        "אנטיקס"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UCV71ML48Ni-IhtJNCM80ZXA"
+      ],
+      "reviewed_handles": []
+    },
+    {
+      "key": "he-spongebob",
+      "name_en": "SpongeBob Hebrew",
+      "name_he": "בובספוג",
+      "wiki": "SpongeBob Hebrew",
+      "age": "",
+      "aliases": [
+        "SpongeBob Hebrew",
+        "בובספוג"
+      ],
+      "channel_ids": [
+        "UCmzJy_P0nbVj2oPTpoYrdww"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UCmzJy_P0nbVj2oPTpoYrdww",
+      "required_title_terms": [
+        "בובספוג",
+        "spongebob"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "בובספוג",
+        "spongebob"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UCmzJy_P0nbVj2oPTpoYrdww"
+      ],
+      "reviewed_handles": []
+    },
+    {
+      "key": "he-loud-house",
+      "name_en": "The Loud House Hebrew",
+      "name_he": "הרעשנים",
+      "wiki": "The Loud House Hebrew",
+      "age": "",
+      "aliases": [
+        "The Loud House Hebrew",
+        "הרעשנים"
+      ],
+      "channel_ids": [
+        "UCmzJy_P0nbVj2oPTpoYrdww"
+      ],
+      "handles": [],
+      "language_group": "hebrew",
+      "min_videos": 20,
+      "min_total_seconds": 7200,
+      "min_duration": 300,
+      "compilation_threshold_sec": 1800,
+      "evidence": "https://www.youtube.com/channel/UCmzJy_P0nbVj2oPTpoYrdww",
+      "required_title_terms": [
+        "הרעשנים",
+        "loud house"
+      ],
+      "exclude_title_terms": [
+        "הצצה",
+        "טעימה",
+        "בקרוב",
+        "מתוך פרק",
+        "קליפ",
+        "טריילר",
+        "פרומו",
+        "clip"
+      ],
+      "mixed_publisher": true,
+      "playlist_title_terms": [
+        "הרעשנים",
+        "loud house"
+      ],
+      "prefer_full_episodes": true,
+      "reviewed_channel_ids": [
+        "UCmzJy_P0nbVj2oPTpoYrdww"
+      ],
+      "reviewed_handles": []
+    }
+  ],
+  "selection_defaults": {
+    "min_videos": 20,
+    "min_total_seconds": 7200,
+    "note": "Applied to new candidates and auto-discovery, after eligibility and deduplication; original 23 manual seeds retain their original criteria."
+  },
+  "curated_channels": [
+    {
+      "key": "shaun-friends",
+      "name_en": "Shaun the Sheep & Friends",
+      "name_he": "שון כבשון וחברים",
+      "age": "3+",
+      "language_group": "mixed",
+      "handles": [
+        "@ShaunandFriendsOfficial"
+      ],
+      "reviewed_handles": [
+        "@ShaunandFriendsOfficial"
+      ],
+      "evidence": "https://www.youtube.com/channel/UCS7H8U-n5mINVJjJsaRtGHg",
+      "aliases": [
+        "shaun the sheep & friends"
+      ],
+      "exclude_title_terms": [
+        "behind the scenes",
+        "making of"
+      ],
+      "min_videos": 20,
+      "min_total_seconds": 7200
+    },
+    {
+      "key": "wb-kids-classics",
+      "name_en": "WB Kids Classic Cartoons",
+      "name_he": "WB Kids – אנימציה קלאסית",
+      "age": "5+",
+      "language_group": "mixed",
+      "handles": [
+        "@wbkids"
+      ],
+      "reviewed_handles": [
+        "@wbkids"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=a4osJ3eOF8k",
+      "aliases": [
+        "wb kids"
+      ],
+      "mixed_publisher": true,
+      "required_title_terms": [
+        "tom and jerry",
+        "tom & jerry",
+        "looney tunes",
+        "scooby-doo",
+        "scooby doo"
+      ],
+      "min_videos": 20,
+      "min_total_seconds": 7200
+    },
+    {
+      "key": "moonbug-no-dialogue",
+      "name_en": "Moonbug – Comedy Cartoons No Dialogue",
+      "name_he": "מונבאג – קומדיה ללא דיבור",
+      "age": "3+",
+      "language_group": "silent",
+      "handles": [
+        "@moonbugkids_nondialogue"
+      ],
+      "reviewed_handles": [
+        "@moonbugkids_nondialogue"
+      ],
+      "evidence": "https://www.youtube.com/watch?v=wFe84U6FqUo",
+      "aliases": [
+        "moonbug no dialogue",
+        "comedy cartoons for kids"
+      ],
+      "exclude_title_terms": [
+        "blippi",
+        "nursery rhyme",
+        "sing along"
+      ],
+      "min_videos": 20,
+      "min_total_seconds": 7200
+    }
+  ],
+  "live_channels": {
+    "duck-tv": {
+      "name_en": "DuckTV",
+      "provider_pages": [
+        "https://www.ducktv.tv/",
+        "https://www.samsung.com/us/tvs/smart-tv/samsung-tv-plus/"
+      ],
+      "fast": [
+        {
+          "provider": "OTTera / DuckTV",
+          "url": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=13168",
+          "evidence": "https://www.todotvnews.com/en/ottera-to-deliver-fast-channel-ducktv-to-linear-market/",
+          "directory": "https://github.com/iptv-org/iptv/blob/master/streams/sk.m3u"
+        },
+        {
+          "provider": "Samsung TV Plus / DuckTV",
+          "url": "https://d6lk10bkdgfae.cloudfront.net/playlist.m3u8",
+          "evidence": "https://www.samsung.com/us/tvs/smart-tv/samsung-tv-plus/",
+          "directory": "https://github.com/iptv-org/iptv/blob/master/streams/us_samsung.m3u"
+        }
+      ],
+      "youtube_channel_ids": [
+        "UCU1W5X9WZcwJiBRG25eO-Wg"
+      ],
+      "search_live": false
+    },
+    "mr-bean-animated": {
+      "name_en": "Mr. Bean Animated",
+      "provider_pages": [
+        "https://www.banijay.com/blog/2024/06/21/mr-bean-expands-into-fast/",
+        "https://watch.plex.tv/live-tv"
+      ],
+      "fast": [
+        {
+          "provider": "Samsung TV Plus / Banijay",
+          "url": "https://d2t1w90tnft92.cloudfront.net/Mr_Bean_Animated.m3u8",
+          "evidence": "https://www.banijay.com/blog/2025/08/26/banijay-rights-fast-sends-bean-to-samsung-tv-plus-in-the-us-and-canada/",
+          "directory": "https://github.com/iptv-org/iptv/blob/master/streams/us_samsung.m3u"
+        }
+      ],
+      "youtube_handles": [
+        "@mrbean"
+      ],
+      "live_title_terms": [
+        "mr bean animated",
+        "animated bean",
+        "mr bean cartoon"
+      ],
+      "live_exclude_terms": [
+        "live action",
+        "rowan atkinson"
+      ]
+    },
+    "grizzy-lemmings": {
+      "name_en": "Grizzy & the Lemmings",
+      "provider_pages": [
+        "https://www.wildbrain.com/trade-news/wildbrain-launches-fast-channel-for-hari-s-grizzy-the-lemmings-as-u-s-fast-partner",
+        "https://www.samsung.com/us/tvs/smart-tv/samsung-tv-plus/"
+      ],
+      "youtube_channel_ids": [
+        "UCn9l4gU5mkmmlC2eiVu0LHw"
+      ],
+      "live_title_terms": [
+        "grizzy"
+      ]
+    },
+    "pingu": {
+      "name_en": "Pingu",
+      "provider_pages": [
+        "https://www.enterprise.rakuten.tv/press-release/rakuten-tv-expands-partnership-with-mattel-to-launch-new-fast-channels/"
+      ],
+      "provider_region_note": "Rakuten announcement: PT, FR, ES, IT, DE; no verified Israeli direct stream.",
+      "youtube_channel_ids": [
+        "UCM88mtSE0zRTn5ae4EbYcuw"
+      ],
+      "live_title_terms": [
+        "pingu"
+      ]
+    },
+    "shaun-the-sheep": {
+      "name_en": "Shaun the Sheep",
+      "youtube_channel_ids": [
+        "UCS7H8U-n5mINVJjJsaRtGHg"
+      ],
+      "live_title_terms": [
+        "shaun the sheep"
+      ],
+      "live_exclude_terms": [
+        "& friends",
+        "and friends",
+        "learning time"
+      ]
+    },
+    "shaun-friends": {
+      "name_en": "Shaun the Sheep & Friends",
+      "provider_pages": [
+        "https://www.shaunthesheep.com/news/2024/shaun-the-sheep-friends-new-free-channel-launches-in-the-usa/"
+      ],
+      "provider_region_note": "US-only announced service; use official YouTube in Israel.",
+      "youtube_handles": [
+        "@ShaunandFriendsOfficial"
+      ],
+      "live_title_terms": [
+        "shaun"
+      ],
+      "fast": [
+        {
+          "provider": "Xumo Play / Aardman",
+          "url": "https://aar-shaun-xumo.otteravision.com/aar/shaun/shaun.m3u8",
+          "reference_only": true,
+          "regions": [
+            "US"
+          ],
+          "evidence": "https://www.shaunthesheep.com/news/2024/shaun-the-sheep-friends-new-free-channel-launches-in-the-usa/",
+          "directory": "https://gist.github.com/Sk2025365/1f5a57808a445677249f7aea7c910711"
+        }
+      ]
+    },
+    "tom-jerry": {
+      "name_en": "Tom and Jerry",
+      "youtube_channel_ids": [
+        "UCU0rIMU3k_AsVA8d6N1B03w"
+      ],
+      "known_live_ids": [
+        "400k2SKoeh4"
+      ],
+      "live_title_terms": [
+        "tom and jerry",
+        "tom & jerry"
+      ],
+      "live_exclude_terms": [
+        "looney tunes",
+        "scooby-doo"
+      ]
+    },
+    "booba": {
+      "name_en": "Booba",
+      "youtube_channel_ids": [
+        "UCKS1HX4moHCcDBZnM9k4giw"
+      ],
+      "known_live_ids": [
+        "fIk-a9dVjDQ",
+        "Bgq7OsLB3qw"
+      ],
+      "live_title_terms": [
+        "booba"
+      ],
+      "live_exclude_terms": [
+        "kitchen",
+        "song",
+        "nursery rhyme"
+      ]
+    },
+    "oddbods": {
+      "name_en": "Oddbods",
+      "youtube_handles": [
+        "@oddbods"
+      ],
+      "known_live_ids": [
+        "b6NsvGrXTWo"
+      ],
+      "live_title_terms": [
+        "oddbods"
+      ],
+      "live_exclude_terms": [
+        "minibods",
+        "baby oddbods"
+      ]
+    },
+    "wb-kids-classics": {
+      "name_en": "WB Kids Classic Cartoons",
+      "youtube_handles": [
+        "@wbkids"
+      ],
+      "known_live_ids": [
+        "4pEdc8Uah3o",
+        "a4osJ3eOF8k"
+      ],
+      "live_title_terms": [
+        "cartoon",
+        "tom & jerry",
+        "tom and jerry",
+        "looney tunes"
+      ]
+    },
+    "moonbug-no-dialogue": {
+      "name_en": "Moonbug No Dialogue",
+      "youtube_handles": [
+        "@moonbugkids_nondialogue"
+      ],
+      "live_title_terms": [
+        "oddbods",
+        "antiks",
+        "arpo",
+        "om nom",
+        "no dialogue"
+      ]
+    }
+  }
+}

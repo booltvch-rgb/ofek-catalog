@@ -1,0 +1,57 @@
+name: BOOLTV PLUS kids catalog
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['kids-catalog/**', '.github/workflows/kids-catalog.yml']
+permissions:
+  contents: write
+concurrency:
+  group: booltv-kids-catalog
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: kids-catalog/.state
+          key: kids-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kids-v2-
+      - name: Verify schedule logic
+        working-directory: kids-catalog
+        run: python -m unittest -v test_catalog.py test_live_sources.py
+      - name: Fetch official metadata and build daily schedule
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          KIDS_QUOTA_LIMIT: '2900'
+        run: python kids-catalog/build.py
+      - name: Save resumable metadata state
+        if: always() && hashFiles('kids-catalog/.state/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: kids-catalog/.state
+          key: kids-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish latest static catalog (no API credentials in app or output)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=kids-catalog-current
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --title 'BOOLTV PLUS Kids Catalog' --notes 'Current virtual schedule and YouTube references. Not an application update.' --prerelease
+          gh release upload "$tag" kids-catalog/out/kids-channels.json kids-catalog/out/kids-videos.json kids-catalog/out/kids-epg.xml kids-catalog/out/kids-report.json --clobber
+          gh release upload "$tag" kids-catalog/out/kids-catalog.json --clobber
+      - name: Report (short retention)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-catalog-diagnostics
+          path: kids-catalog/out/kids-report.json
+          retention-days: 7
+          if-no-files-found: ignore
