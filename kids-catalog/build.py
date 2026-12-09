@@ -477,11 +477,19 @@ def publish(out,channels,metadata):
                 t=stop
     ET.ElementTree(tv).write(out/'kids-epg.xml',encoding='utf-8',xml_declaration=True)
 
+def approved_registry(config):
+    # Only explicitly reviewed channels may enter the automatic scan.
+    # Keep the registry version-controlled; discovery reports never extend it.
+    excluded={norm(x) for x in config.get('excluded_series',[])}
+    seeds=[x for x in config['series']+config.get('additional_candidates',[])
+           if not x.get('review_pending') and norm(x['name_en']) not in excluded]
+    return [x for x in with_hebrew(seeds,config) if reviewed(x) and not x.get('review_pending')]
+
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--sources',type=Path,default=BASE/'sources.json');ap.add_argument('--state',type=Path,default=BASE/'.state/state.json');ap.add_argument('--out',type=Path,default=BASE/'out');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--sources',type=Path,default=BASE/'sources.json');ap.add_argument('--state',type=Path,default=BASE/'.state/state.json');ap.add_argument('--out',type=Path,default=BASE/'out');ap.add_argument('--discover-only',action='store_true');a=ap.parse_args()
     global Q,SEARCH_CALLS,API_STOP,SEARCH_STOP
     config=read_json(a.sources,{}); state=read_json(a.state,{})
-    if not KEY: sys.exit('Missing YT_API_KEY GitHub Secret. No catalog was generated.')
+    if not KEY and not a.discover_only: sys.exit('Missing YT_API_KEY GitHub Secret. No catalog was generated.')
     day=quota_day(); ledger=state.get('quota_ledger',{})
     if ledger.get('day')==day:
         Q=max(0,int(ledger.get('estimated_units',0)))
@@ -490,19 +498,19 @@ def main():
     def checkpoint():
         state['quota_ledger']={'day':day,'estimated_units':Q,'search_calls':SEARCH_CALLS}
         write_json(a.state,state)
-    # Wikimedia discovery does not need YouTube quota. Cache it for a week and retain reviewed seeds.
-    discovered=state.get('discovered',[])
-    if not discovered or NOW-state.get('discovered_at',0)>=7*DAY:
+    # Discovery is explicit, read-only and separate from publication.
+    discovered=approved_registry(config)
+    REPORT['approved_series']=len(discovered)
+    if a.discover_only:
         try:
-            discovered=discover(config);state['discovered']=discovered;state['discovered_at']=NOW
+            candidates=discover(config)
+            approved={x['key'] for x in discovered}
+            REPORT['review_candidates']=[{k:x.get(k) for k in ('key','name_en','qid','handles','channel_ids','official_sites')} for x in candidates if x['key'] not in approved]
         except Exception as e:
             REPORT['warnings'].append('discovery failed: '+type(e).__name__)
-    seed_rows=config['series']+config.get('additional_candidates',[])
-    by_key={x['key']:x for x in discovered if not x.get('review_pending')}
-    for seed in seed_rows:
-        if not seed.get('review_pending') and norm(seed['name_en']) not in {norm(x) for x in config['excluded_series']}:
-            by_key[seed['key']]={**by_key.get(seed['key'],{}),**seed}
-    discovered=with_hebrew(list(by_key.values()),config)
+        write_json(a.out/'kids-report.json',REPORT)
+        print('Discovery report only; reviewed registry and published catalog unchanged.')
+        return
     scans=state.setdefault('channel_scans',{}); pending_scans=state.setdefault('pending_scans',{})
     boot_scans=state.setdefault('bootstrap_scans',{}); attempts=state.setdefault('series_attempts',{})
     saved=state.setdefault('series',{}); blocked=set(config.get('blocked_video_ids',[])); channels=[]; metadata={}
@@ -541,7 +549,7 @@ def main():
         key=item['key']; prior=saved.get(key,{})
         attempts[key]=NOW
         try:
-            sources=resolve(item,state,allow_search=False)
+            sources=resolve(item,state,reviewed_only=True,allow_search=False)
             if not sources:
                 # A failed or empty resolution is not proof that a formerly valid channel vanished.
                 continue
@@ -585,7 +593,7 @@ def main():
         finally: checkpoint()
     # Live source lookups are optional and come AFTER the official uploads. Search has a
     # deliberately tiny budget; the source-level verifier still applies all existing restrictions.
-    live=refresh_live(config,state,yt,NOW,REPORT,lambda: 0 if API_STOP else QMAX-Q,max_cost=150)
+    live=refresh_live(config,state,yt,NOW,REPORT,lambda: 0 if API_STOP else QMAX-Q,max_cost=150,allow_search=False)
     checkpoint()
     # Only publish recently refreshed entries. Preserve clocks through temporary API failures.
     discovered_keys={x['key'] for x in discovered}

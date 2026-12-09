@@ -30,7 +30,7 @@ def native_sources(rule):
         out.append({'kind':'hls','url':x['url'],'provider':x['provider'],'title':rule.get('name_en',''),'evidence':x['evidence']})
     return out
 
-def refresh(config,state,yt,now,report,quota_left,max_cost=1000):
+def refresh(config,state,yt,now,report,quota_left,max_cost=1000,allow_search=True):
     """Each official owner searched at most once/day; refresh known IDs first.
     Re-verify all published live IDs on every successful run; cached live results
     expire after 30 hours in the app. Shared owners use one search across rules.
@@ -70,7 +70,7 @@ def refresh(config,state,yt,now,report,quota_left,max_cost=1000):
     for cid in sorted(search_owners,key=lambda c:(stored.get(c,{}).get('at',0),c)):
         prev=stored.get(cid,{})
         found[cid]=set(prev.get('ids',[]))
-        if now-prev.get('at',0)<20*3600 or spent+100+5>max_cost or quota_left()<105: continue
+        if not allow_search or now-prev.get('at',0)<20*3600 or spent+100+5>max_cost or quota_left()<105: continue
         try:
             r=request('search',part='snippet',channelId=cid,type='video',eventType='live',maxResults=50)
             if r is not None:

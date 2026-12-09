@@ -46,4 +46,13 @@ class LiveTests(unittest.TestCase):
         def api(method,**p):return {'items':[item()]} if method=='videos' else {'items':[]}
         got=l.refresh({'live_channels':{'a':rule}},{},api,NOW,{'sources':[],'warnings':[]},lambda:2900)
         self.assertEqual([x['kind'] for x in got['a']],['hls','youtube_live'])
+    def test_daily_refresh_revalidates_known_live_without_search(self):
+        calls=[]
+        def api(method,**params):
+            calls.append(method)
+            return {'items':[item()]} if method=='videos' else {'items':[]}
+        config={'live_channels':{'tom':{'youtube_channel_ids':[C],'known_live_ids':[V]}}}
+        got=l.refresh(config,{},api,NOW,{'sources':[],'warnings':[]},lambda:2900,allow_search=False)
+        self.assertNotIn('search',calls)
+        self.assertEqual([x['video_id'] for x in got['tom']],[V])
 if __name__=='__main__':unittest.main()

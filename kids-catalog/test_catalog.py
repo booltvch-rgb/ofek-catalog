@@ -141,4 +141,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(scan['expected'],600)
         self.assertLess(build.initial_order({'key':'he-tutitu','reviewed_channel_ids':[cid]}),build.initial_order({'key':'aaa'}))
 
+    def test_daily_registry_excludes_unreviewed_discovery(self):
+        cfg=json.loads((build.BASE/'sources.json').read_text())
+        rows=build.approved_registry(cfg)
+        self.assertTrue(all(build.reviewed(x) for x in rows))
+        self.assertIn('he-tutitu',{x['key'] for x in rows})
+        self.assertIn('pingu',{x['key'] for x in rows})
+        self.assertNotIn('bernard',{x['key'] for x in rows})
+        self.assertEqual(len(rows),len({x['key'] for x in rows}))
+        item=next(x for x in rows if x['key']=='pingu')
+        with mock.patch.object(build,'official_refs',side_effect=AssertionError('discovery not allowed')), mock.patch.object(build,'yt',return_value={'items':[]}) as api:
+            build.resolve(item,{},reviewed_only=True,allow_search=False)
+            self.assertTrue(all(c.args[0]!='search' for c in api.call_args_list))
+
 if __name__=='__main__': unittest.main()
