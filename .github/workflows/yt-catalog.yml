@@ -1,12 +1,11 @@
 name: Ofek YouTube catalog
 on:
-  schedule:
-    - cron: "17 2 * * *"
+  # Manual only until quota and publication are approved.
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: yt-catalog
+  group: ofek-youtube-api
   cancel-in-progress: false
 jobs:
   build:

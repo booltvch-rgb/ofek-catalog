@@ -1,21 +1,16 @@
 name: BOOLTV PLUS kids catalog
 on:
-  schedule:
-    # After midnight Pacific (Google daily quota reset), leaving room for the existing Ofek scan.
-    - cron: '15 9 * * *'
+  # Manual only until quota and publication are approved.
   workflow_dispatch:
     inputs:
       discover_only:
         description: 'Discover candidates for manual review, without changing published channels'
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths: ['kids-catalog/**', '.github/workflows/kids-catalog.yml']
 permissions:
   contents: write
 concurrency:
-  group: booltv-kids-catalog
+  group: ofek-youtube-api
   cancel-in-progress: false
 jobs:
   refresh:
