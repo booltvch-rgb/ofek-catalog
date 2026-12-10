@@ -18,6 +18,8 @@ import os
 import re
 import sys
 import urllib.parse
+import urllib.error
+from zoneinfo import ZoneInfo
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -43,6 +45,11 @@ JUNK = re.compile(r"(?i)(#shorts?\b|\btrailer\b|\bteaser\b|\bpromo\b|טרייל�
 NEW_PER_SECTION = 5
 EPISODES = 25
 units = 0
+search_calls = 0
+api_stopped = False
+search_stopped = False
+UNIT_LIMIT = min(2500, max(0, int(os.environ.get("VOD_QUOTA_LIMIT", "2500"))))
+SEARCH_LIMIT = min(12, max(0, int(os.environ.get("VOD_SEARCH_LIMIT", "12"))))
 
 
 def log(*a):
@@ -59,16 +66,39 @@ class QuotaError(Exception):
     pass
 
 
+class SearchQuotaError(QuotaError):
+    pass
+
+
 def api(path, cost=1):
-    global units
+    global units, search_calls, api_stopped, search_stopped
+    is_search = path.startswith("search?")
+    if api_stopped or units + cost > UNIT_LIMIT:
+        raise QuotaError("local API budget exhausted")
+    if is_search and (search_stopped or search_calls >= SEARCH_LIMIT):
+        raise SearchQuotaError("local search budget exhausted")
     units += cost
+    if is_search:
+        search_calls += 1
     try:
         return json.loads(get(API + path + "&key=" + urllib.parse.quote(KEY)))
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "replace")
-        if "quota" in body.lower():
-            raise QuotaError(body[:200])
-        raise RuntimeError(f"{e.code}: {body[:200]}")
+        try:
+            data = json.loads(e.read(65536))
+            errors = data.get("error", {}).get("errors", [])
+            reasons = {x.get("reason", "") for x in errors if isinstance(x, dict)}
+        except Exception:
+            reasons = set()
+        quota = bool(reasons & {"quotaExceeded", "dailyLimitExceeded", "rateLimitExceeded", "userRateLimitExceeded"}) or e.code == 429
+        if quota and is_search:
+            search_stopped = True
+            raise SearchQuotaError("YouTube search quota exhausted") from None
+        if quota or e.code in (401, 403):
+            api_stopped = True
+            raise QuotaError(f"YouTube API stopped: HTTP {e.code}") from None
+        raise RuntimeError(f"YouTube API HTTP {e.code}") from None
+    except OSError:
+        raise RuntimeError("YouTube API network failure") from None
 
 
 def iso_sec(d):
@@ -233,15 +263,9 @@ def main():
         series[f["id"]] = s
 
     discovered = 0
-    if KEY:
-        try:
-            for s in discover(set(series) | {s.get("channelId") for s in series.values()}):
-                series[s["id"]] = s
-                discovered += 1
-        except QuotaError as e:
-            log("quota reached during discovery:", e)
-    else:
-        log("no YT_API_KEY: Atom-only sync, no discovery")
+    refreshed = 0
+    if not KEY:
+        sys.exit('Missing YT_API_KEY GitHub Secret; previous VOD catalog unchanged.')
 
     for sid, s in series.items():
         if s.get("status") == "rejected":
@@ -267,12 +291,25 @@ def main():
                 seen.add(k)
             s["episodes"] = eps
             s["synced"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            refreshed += 1
+
+    # Discovery is deliberately opt-in, after refreshing approved sources.
+    if os.environ.get("VOD_DISCOVER", "false").lower() == "true" and not api_stopped:
+        try:
+            for s in discover(set(series) | {s.get("channelId") for s in series.values()}):
+                series[s["id"]] = s
+                discovered += 1
+        except QuotaError as e:
+            log("discovery stopped:", e)
+    if not refreshed and not discovered:
+        sys.exit("No verified VOD refresh; previous publication unchanged.")
 
     out = {
         "version": 1,
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "mode": "api" if KEY else "atom",
         "apiUnits": units,
+        "searchCalls": search_calls,
         "series": sorted(series.values(), key=lambda s: (s.get("section", ""), s.get("status", ""), s.get("title", ""))),
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

@@ -629,7 +629,7 @@ def main():
                    'pending_full_scans':len(state['pending_scans'])})
     checkpoint();write_json(a.out/'kids-report.json',REPORT)
     print('Diagnostics:',json.dumps({k:REPORT[k] for k in ('published_channels','published_videos','coverage','estimated_units_this_run','api_stop_reason','search_stop_reason','pending_full_scans')},ensure_ascii=False),flush=True)
-    if not channels or not metadata:
+    if API_STOP or not channels or not metadata:
         sys.exit('No verified virtual schedule; report saved; previous publication unchanged.')
     publish(a.out,channels,metadata)
     print(f'Published {len(channels)} channels / {len(metadata)} eligible video references / {Q} quota units')

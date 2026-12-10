@@ -29,6 +29,14 @@ jobs:
       - name: Verify schedule logic
         working-directory: kids-catalog
         run: python -m unittest -v test_catalog.py test_live_sources.py
+      - name: Reserve daily kids attempt (Pacific quota day)
+        if: inputs.discover_only != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(TZ=America/Los_Angeles date +%F)
+          tag="quota-kids-$day"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" >/dev/null || { echo "::error::Daily kids attempt already reserved or reservation unavailable; no API calls made."; exit 1; }
       - name: Fetch official metadata and build daily schedule
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}

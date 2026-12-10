@@ -2,6 +2,11 @@ name: Ofek YouTube catalog
 on:
   # Manual only until quota and publication are approved.
   workflow_dispatch:
+    inputs:
+      discover:
+        description: 'Optional new series discovery after refreshing known sources'
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -24,9 +29,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Verify VOD quota logic (offline)
+        run: python -m unittest discover -s scripts -p test_yt_quota.py -v
+      - name: Reserve daily VOD attempt (Pacific quota day)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(TZ=America/Los_Angeles date +%F)
+          tag="quota-vod-$day"
+          gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" >/dev/null || { echo "::error::Daily VOD attempt already reserved or reservation unavailable; no API calls made."; exit 1; }
       - name: Build catalog
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          VOD_QUOTA_LIMIT: '2500'
+          VOD_SEARCH_LIMIT: '12'
+          VOD_DISCOVER: ${{ inputs.discover }}
         run: python scripts/yt_catalog.py
       - name: Commit if changed
         run: |
